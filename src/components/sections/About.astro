@@ -1,5 +1,10 @@
 ---
 import StatCard from "../StatCard.astro";
+import Chip from "../Chip.astro";
+
+import avatar from "../../assets/argie-mashle-avatar-working.png";
+// import avatar2 from "../../assets/argie-mashle-avatar-hobbies.png";
+import avatar2 from "../../assets/argie-mashle-avatar-reading.png";
 ---
 
 <section
@@ -7,7 +12,7 @@ import StatCard from "../StatCard.astro";
   class="mx-auto sm:px-6 xl:px-0 max-w-6xl grid items-center lg:grid-cols-12 gap-4 sm:gap-8 lg:gap-0"
 >
   <!-- Columna izquierda -->
-  <div class="px-6 sm:px-0 mx-auto lg:mx-0 space-y-6 lg:col-span-7">
+  <div class="px-6 sm:px-0 mx-auto sm:min-h-[720px] lg:mx-0 space-y-6 lg:col-span-7">
     <!-- Encabezado -->
     <h2 class="title-sections">Sobre mí</h2>
 
@@ -40,7 +45,7 @@ import StatCard from "../StatCard.astro";
       </p>
     </div>
 
-    <div class="max-w-md grid grid-cols-2 gap-4">
+    <!-- <div class="max-w-md grid grid-cols-2 gap-4">
       <StatCard
         value={450}
         suffix="+"
@@ -69,36 +74,36 @@ import StatCard from "../StatCard.astro";
         size="sm"
         color="mashle-red"
       />
-    </div>
+    </div> -->
 
     <!-- Chips de intereses (24px arriba desde los párrafos) -->
-    <!-- <div class="flex flex-wrap items-center gap-3">
-      <span class="mono-body-2 rounded-full bg-lunar-yellow-500 px-4 py-1.5 text-easton-blue-500">
-        Lectura y estudio
-      </span>
-      <span class="mono-body-2 rounded-full bg-lunar-yellow-500 px-4 py-1.5 text-easton-blue-500">
-        Desarrollo backend
-      </span>
-      <span class="mono-body-2 rounded-full bg-lunar-yellow-500 px-4 py-1.5 text-easton-blue-500">
-        Sistemas y procesos
-      </span>
-      <span class="mono-body-2 rounded-full bg-lunar-yellow-500 px-4 py-1.5 text-easton-blue-500">
-        Colaboración
-      </span>
-    </div> -->
+    <div class="max-w-lg flex flex-wrap items-center gap-3">
+      <Chip color="lunar-yellow" variant="solid" style="filled" case="normal">
+        Análisis y orden
+      </Chip>
+      <Chip color="lunar-yellow" variant="solid" style="filled" case="normal">
+        Lectura y aprendizaje
+      </Chip>
+      <Chip color="lunar-yellow" variant="solid" style="filled" case="normal">
+        Creación e inspiración
+      </Chip>
+      <Chip color="lunar-yellow" variant="solid" style="filled" case="normal">
+        Enfoque y Mindfulness
+      </Chip>
+    </div>
   </div>
 
   <!-- Columna derecha -->
   <div class="relative mt-10 overflow-hidden sm:overflow-visible lg:col-span-5 lg:mt-0">
     <div class="relative py-3 mx-auto w-80 max-w-md sm:w-auto">
       <!-- Bloque marrón central -->
-      <div class="absolute top-[34%] left-[16%] sm:left-[13%] md:left-[22%] lg:left-[15%] h-60 w-60 bg-wand-brown-500/90" />
+      <div class="absolute top-[34%] left-[16%] sm:left-[13%] md:left-[22%] lg:left-[15%] h-60 w-60 bg-mashle-red-500/90" />
 
       <!-- Foto superior con forma de arco + marco separado con ::after -->
       <div class="relative z-10 ml-[104px] md:ml-[220px] lg:ml-auto w-64 sm:w-72 overflow-visible rounded-t-full after:pointer-events-none border border-wand-brown-500/60 after:absolute after:-inset-2.5 after:rounded-t-full after:border after:border-easton-blue-500/80">
         <div class="h-64 sm:h-72 w-full overflow-hidden rounded-t-full">
           <img
-            src="https://cdn.pixabay.com/photo/2015/07/17/22/43/student-849824_1280.jpg"
+            src={avatar.src}
             alt="Cuaderno y notas de estudio sobre escritorio"
             class="h-full w-full object-cover"
             loading="lazy"
@@ -116,7 +121,7 @@ import StatCard from "../StatCard.astro";
       <div class="relative z-20 -left-10 sm:-left-[3.75rem] mt-0 w-72 overflow-visible rounded-3xl after:pointer-events-none after:absolute after:-inset-2.5 after:rounded-lg after:border after:border-easton-blue-500/80">
         <div class="h-56 sm:h-64 w-full overflow-hidden rounded-lg border border-wand-brown-500/60">
           <img
-            src="https://m.media-amazon.com/images/I/81r6Ia6foWL.jpg"
+            src={avatar2.src}
             alt="Entorno de desarrollo con código en pantalla"
             class="h-full w-full object-cover"
             loading="lazy"
