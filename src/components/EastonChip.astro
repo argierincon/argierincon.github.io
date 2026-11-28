@@ -2,7 +2,7 @@
 interface Props {
   color?: "mashle-red" | "easton-blue" | "wand-brown" | "lunar-yellow";
   variant?: "soft" | "solid";
-  style?: "filled" | "outlined";
+  style?: "filled" | "outlined" | "filled-accent";
   size?: "md" | "sm";
   weight?: "regular" | "medium";
   case?: "uppercase" | "lowercase" | "normal";
@@ -113,6 +113,36 @@ const styles = {
         bevelColor: "var(--color-wand-brown-500)",
       },
     },
+    "filled-accent": {
+      "mashle-red": {
+        outer: "bg-lunar-yellow-500",
+        inner: "bg-mashle-red-500 text-lunar-yellow-500",
+        frameBorder:
+          "after:shadow-[inset_0_0_0_1px_var(--color-lunar-yellow-500)]",
+        bevelColor: "var(--color-lunar-yellow-500)",
+      },
+      "easton-blue": {
+        outer: "bg-lunar-yellow-500",
+        inner: "bg-easton-blue-500 text-lunar-yellow-500",
+        frameBorder:
+          "after:shadow-[inset_0_0_0_1px_var(--color-lunar-yellow-500)]",
+        bevelColor: "var(--color-lunar-yellow-500)",
+      },
+      "wand-brown": {
+        outer: "bg-lunar-yellow-500",
+        inner: "bg-wand-brown-500 text-lunar-yellow-500",
+        frameBorder:
+          "after:shadow-[inset_0_0_0_1px_var(--color-lunar-yellow-500)]",
+        bevelColor: "var(--color-lunar-yellow-500)",
+      },
+      "lunar-yellow": {
+        outer: "bg-lunar-yellow-500",
+        inner: "bg-wand-brown-500 text-lunar-yellow-500",
+        frameBorder:
+          "after:shadow-[inset_0_0_0_1px_var(--color-lunar-yellow-500)]",
+        bevelColor: "var(--color-lunar-yellow-500)",
+      },
+    },
     outlined: {
       "mashle-red": {
         outer: "bg-mashle-red-500",
@@ -171,7 +201,10 @@ const caseClasses = {
 const chamferClip =
   "polygon(8px 0%, calc(100% - 8px) 0%, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0% calc(100% - 8px), 0% 8px)";
 
-const currentTone = styles[variant][style][color];
+const currentTone =
+  style === "filled-accent"
+    ? styles.solid["filled-accent"][color]
+    : styles[variant][style][color];
 const currentSize = sizeClasses[size];
 ---
 
