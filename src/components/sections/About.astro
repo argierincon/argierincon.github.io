@@ -1,9 +1,16 @@
 ---
+import ActionButton from "../ActionButton.astro";
 import StatCard from "../StatCard.astro";
 import Chip from "../Chip.astro";
 
 import avatar from "../../assets/argie-mashle-avatar-working.avif";
 import avatar2 from "../../assets/argie-mashle-avatar-hobbies.avif";
+
+interface Props {
+  showMoreButton?: boolean;
+}
+
+const { showMoreButton = true } = Astro.props;
 ---
 
 <section
@@ -94,6 +101,17 @@ import avatar2 from "../../assets/argie-mashle-avatar-hobbies.avif";
         Enfoque y Mindfulness
       </Chip>
     </div>
+
+    {showMoreButton && (
+      <ActionButton
+        variant="outlined"
+        color="easton-blue"
+        href="/about-argie-rincon"
+        class="mt-6 w-full sm:w-auto"
+      >
+        Descubre más sobre mí aquí
+      </ActionButton>
+    )}
   </div>
 
   <!-- Columna derecha -->
