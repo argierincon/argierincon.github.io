@@ -19,11 +19,11 @@ const { variant = "vellum-sheet", id = "mobile-nav" } = Astro.props;
 import avatar from "../assets/argie-mashle-avatar.avif";
 
 const navItems: readonly NavItem[] = [
-  { label: "SOBRE MÍ", href: "#sobre-mi" },
-  { label: "EXPERIENCIA", href: "#experiencias" },
-  { label: "TECNOLOGÍAS", href: "#stack" },
-  { label: "PROYECTOS", href: "#proyectos" },
-  { label: "FORMACIÓN", href: "#formacion" },
+  { label: "SOBRE MÍ", href: "/#sobre-mi" },
+  { label: "EXPERIENCIA", href: "/#experiencias" },
+  { label: "TECNOLOGÍAS", href: "/#stack" },
+  { label: "PROYECTOS", href: "/#proyectos" },
+  { label: "FORMACIÓN", href: "/#formacion" },
 ];
 
 const variants = {
@@ -80,7 +80,7 @@ const v = variants[variant];
 <header data-header class={`top-0 z-40 border-b ${v.header}`}>
   <div class="container-sections flex h-20 items-center justify-between gap-4">
     <!-- Marca / Nombre -->
-    <a href="#" class="flex items-center gap-2">
+    <a href="/" class="flex items-center gap-2">
       <div class="relative overflow-visible rounded-full after:pointer-events-none after:absolute after:-inset-1 after:rounded-full after:border after:border-wand-brown-500/70">
         <img
           src={avatar.src}
@@ -114,7 +114,7 @@ const v = variants[variant];
     <!-- CTA + Botón hamburguesa en móvil -->
     <div class="flex items-center gap-3">
       <a
-        href="#contacto"
+        href="/#contacto"
         class={`inline-flex items-center justify-center rounded-md px-5 py-2.5 font-sans text-sm font-semibold transition-transform duration-150 hover:-translate-y-0.5 active:translate-y-0 ${v.cta}`}
       >
         Contáctame
