@@ -1,0 +1,86 @@
+---
+interface Props {
+  color?: "mashle-red" | "easton-blue" | "wand-brown" | "lunar-yellow";
+  variant?: "soft" | "solid";
+  style?: "filled" | "outlined";
+  size?: "md" | "sm"; // md -> .mono-body-2 | sm -> .mono-caption
+  weight?: "regular" | "medium" | "bold"; // 400 -> font-normal | 500 -> font-medium | 700 -> font-bold
+  case?: "uppercase" | "lowercase" | "normal";
+  label?: string;
+  stars?: boolean;
+  class?: string;
+}
+
+const {
+  color = "mashle-red",
+  variant = "soft",
+  style = "filled",
+  size = "md",
+  weight = "medium",
+  case: textCase = "uppercase",
+  label = "5 años de experiencia",
+  stars = false,
+  class: className = "",
+} = Astro.props;
+
+const styles = {
+  soft: {
+    filled: {
+      "mashle-red":
+        "border-mashle-red-300 bg-mashle-red-100 text-mashle-red-500 shadow-[4px_4px_0_0_var(--color-mashle-red-500)]",
+      "easton-blue":
+        "border-easton-blue-300 bg-easton-blue-100 text-easton-blue-500 shadow-[4px_4px_0_0_var(--color-easton-blue-500)]",
+      "wand-brown":
+        "border-wand-brown-300 bg-wand-brown-100 text-wand-brown-500 shadow-[4px_4px_0_0_var(--color-wand-brown-500)]",
+      "lunar-yellow":
+        "border-easton-blue-500 bg-lunar-yellow-100 text-easton-blue-500 shadow-[4px_4px_0_0_var(--color-easton-blue-500)]",
+    },
+  },
+  solid: {
+    filled: {
+      "mashle-red": "border-mashle-red-700 bg-mashle-red-500 text-chalk-paper shadow-[4px_4px_0_0_var(--color-mashle-red-700)]",
+      "easton-blue":
+        "border-easton-blue-700 bg-easton-blue-500 text-chalk-paper shadow-[4px_4px_0_0_var(--color-easton-blue-700)]",
+      "wand-brown": "border-wand-brown-700 bg-wand-brown-500 text-chalk-paper shadow-[4px_4px_0_0_var(--color-wand-brown-700)]",
+      "lunar-yellow":
+        "border-easton-blue-500 bg-lunar-yellow-500 text-easton-blue-500 shadow-[4px_4px_0_0_var(--color-easton-blue-500)]",
+    },
+    outlined: {
+      "mashle-red": "border-mashle-red-500 bg-transparent text-mashle-red-500 shadow-[4px_4px_0_0_var(--color-mashle-red-500)]",
+      "easton-blue":
+        "border-easton-blue-500 bg-transparent text-easton-blue-500 shadow-[4px_4px_0_0_var(--color-easton-blue-500)]",
+      "wand-brown": "border-wand-brown-500 bg-transparent text-wand-brown-500 shadow-[4px_4px_0_0_var(--color-wand-brown-500)]",
+      "lunar-yellow":
+        "border-easton-blue-500 bg-transparent text-easton-blue-500 shadow-[4px_4px_0_0_var(--color-easton-blue-500)]",
+    },
+  },
+} as const;
+
+const sizeClasses = {
+  md: "mono-body-2 px-5 py-2",
+  sm: "mono-caption px-4 py-1.5",
+} as const;
+
+const weightClasses = {
+  regular: "font-normal",
+  medium: "font-medium",
+  bold: "font-bold",
+} as const;
+
+const caseClasses = {
+  uppercase: "uppercase",
+  lowercase: "lowercase",
+  normal: "normal-case",
+} as const;
+
+const baseClasses =
+  "inline-flex items-center justify-center gap-2 rounded-lg border tracking-wider";
+
+const finalClass = `${baseClasses} ${weightClasses[weight]} ${caseClasses[textCase]} ${sizeClasses[size]} ${styles[variant][style][color]} ${className}`;
+---
+
+<span class={finalClass}>
+  {stars && <span aria-hidden="true">★</span>}
+  <span>{label}</span>
+  {stars && <span aria-hidden="true">★</span>}
+</span>
