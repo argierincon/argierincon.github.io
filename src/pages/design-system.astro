@@ -4,6 +4,7 @@ import StatCard from "../components/StatCard.astro";
 import Chip from "../components/Chip.astro";
 import Header from "../components/Header.astro";
 import EastonChip from "../components/EastonChip.astro";
+import ShadowBadge from "../components/ShadowBadge.astro";
 ---
 
 <Layout>
@@ -78,8 +79,16 @@ import EastonChip from "../components/EastonChip.astro";
 			<div class="grid gap-6 rounded-2xl border border-easton-blue-200 bg-vellum-sheet p-6 md:grid-cols-2">
 				<div class="space-y-1 border-b border-easton-blue-100 pb-4">
 					<span class="caption text-wand-brown-500">
-						.subtitle-1 · 700 · Mobile 14px (0.875rem) / Desktop 16px (1rem) ·
-						LH 1.5
+						.subtitle-main · 700 · 18px (1.125rem) · LH 1.5
+					</span>
+					<p class="subtitle-main text-easton-blue-500">
+						Subtítulo principal de mayor jerarquía para bloques destacados.
+					</p>
+				</div>
+
+				<div class="space-y-1 border-b border-easton-blue-100 pb-4">
+					<span class="caption text-wand-brown-500">
+						.subtitle-1 · 700 · 16px (1rem) · LH 1.5
 					</span>
 					<p class="subtitle-1 text-easton-blue-500">
 						Texto de subtítulo principal para destacar bloques o resúmenes.
@@ -88,8 +97,7 @@ import EastonChip from "../components/EastonChip.astro";
 
 				<div class="space-y-1 border-b border-easton-blue-100 pb-4">
 					<span class="caption text-wand-brown-500">
-						.subtitle-2 · 600 · Mobile 14px (0.875rem) / Desktop 16px (1rem) ·
-						LH 1.5
+						.subtitle-2 · 600 · 16px (1rem) · LH 1.5
 					</span>
 					<p class="subtitle-2 text-easton-blue-500">
 						Texto de subtítulo secundario para destacar bloques o resúmenes.
@@ -98,8 +106,7 @@ import EastonChip from "../components/EastonChip.astro";
 
 				<div class="space-y-1 border-b border-easton-blue-100 pb-4">
 					<span class="caption text-wand-brown-500">
-						.subtitle-3 · 600 · Mobile 12px (0.75rem) / Desktop 14px (0.875rem)
-						· LH 1.5
+						.subtitle-3 · 600 · 14px (0.875rem) · LH 1.5
 					</span>
 					<p class="subtitle-3 text-easton-blue-500">
 						Texto de subtítulo terciario para encabezados de apoyo o metadatos.
@@ -108,8 +115,16 @@ import EastonChip from "../components/EastonChip.astro";
 
 				<div class="space-y-1 border-b border-easton-blue-100 pb-4">
 					<span class="caption text-wand-brown-500">
-						.body-1 · 400 · Mobile 14px (0.875rem) / Desktop 16px (1rem) · LH
-						1.5
+						.body-main · 400 · 18px (1.125rem) · LH 1.5
+					</span>
+					<p class="body-main text-obsidian-ink">
+						Cuerpo principal de lectura extendida a 18px con interlineado 1.5.
+					</p>
+				</div>
+
+				<div class="space-y-1 border-b border-easton-blue-100 pb-4">
+					<span class="caption text-wand-brown-500">
+						.body-1 · 400 · 16px (1rem) · LH 1.5
 					</span>
 					<p class="body-1 text-obsidian-ink">
 						Párrafo principal de lectura cómoda con interlineado 1.5 y buen
@@ -119,8 +134,7 @@ import EastonChip from "../components/EastonChip.astro";
 
 				<div class="space-y-1 border-b border-easton-blue-100 pb-4">
 					<span class="caption text-wand-brown-500">
-						.body-2 · 400 · Mobile 12px (0.75rem) / Desktop 14px (0.875rem) · LH
-						1.5
+						.body-2 · 400 · 14px (0.875rem) · LH 1.5
 					</span>
 					<p class="body-2 text-obsidian-ink">
 						Texto secundario para descripciones compactas, tarjetas o notas
@@ -130,8 +144,7 @@ import EastonChip from "../components/EastonChip.astro";
 
 				<div class="space-y-1 border-b border-easton-blue-100 pb-4">
 					<span class="caption text-wand-brown-500">
-						.text-button · 600 · Mobile 14px (0.875rem) / Desktop 16px (1rem) ·
-						LH 1.5
+						.text-button · 600 · 16px (1rem) · LH 1.5
 					</span>
 					<p class="text-button text-mashle-red-500">
 						Etiqueta tipográfica para acciones y botones
@@ -140,8 +153,7 @@ import EastonChip from "../components/EastonChip.astro";
 
 				<div class="space-y-1 border-b border-easton-blue-100 pb-4">
 					<span class="caption text-wand-brown-500">
-						.caption · 400 · Mobile 10px (0.625rem) / Desktop 12px (0.75rem) ·
-						LH 1.5
+						.caption · 400 · 12px (0.75rem) · LH 1.5
 					</span>
 					<p class="caption text-wand-brown-500">
 						Nota al pie, aclaración o dato auxiliar de tamaño reducido.
@@ -150,7 +162,7 @@ import EastonChip from "../components/EastonChip.astro";
 
 				<div class="space-y-1 md:col-span-2">
 					<span class="caption text-wand-brown-500">
-						.overline · 500 · 10px (0.625rem) · LH 1.5
+						.overline · 500 · 12px (0.75rem) · LH 1.5
 					</span>
 					<p class="overline text-easton-blue-500">
 						Antetítulo o categoría superior en mayúsculas
@@ -173,8 +185,16 @@ import EastonChip from "../components/EastonChip.astro";
 			<div class="grid gap-6 rounded-2xl border border-easton-blue-200 bg-vellum-sheet p-6 md:grid-cols-2">
 				<div class="space-y-1 border-b border-easton-blue-100 pb-4">
 					<span class="mono-caption text-wand-brown-500">
-						.mono-subtitle-1 · 700 · Mobile 14px (0.875rem) / Desktop 16px
-						(1rem) · LH 1.5
+						.mono-subtitle-main · 700 · 18px (1.125rem) · LH 1.5
+					</span>
+					<p class="mono-subtitle-main text-easton-blue-500">
+						const moduleName = "HexagonalArchitecture";
+					</p>
+				</div>
+
+				<div class="space-y-1 border-b border-easton-blue-100 pb-4">
+					<span class="mono-caption text-wand-brown-500">
+						.mono-subtitle-1 · 700 · 16px (1rem) · LH 1.5
 					</span>
 					<p class="mono-subtitle-1 text-easton-blue-500">
 						const moduleName = "HexagonalArchitecture";
@@ -183,8 +203,7 @@ import EastonChip from "../components/EastonChip.astro";
 
 				<div class="space-y-1 border-b border-easton-blue-100 pb-4">
 					<span class="mono-caption text-wand-brown-500">
-						.mono-subtitle-2 · 600 · Mobile 14px (0.875rem) / Desktop 16px
-						(1rem) · LH 1.5
+						.mono-subtitle-2 · 600 · 16px (1rem) · LH 1.5
 					</span>
 					<p class="mono-subtitle-2 text-easton-blue-500">
 						GET /api/v1/products · 200 OK
@@ -193,8 +212,7 @@ import EastonChip from "../components/EastonChip.astro";
 
 				<div class="space-y-1 border-b border-easton-blue-100 pb-4">
 					<span class="mono-caption text-wand-brown-500">
-						.mono-subtitle-3 · 600 · Mobile 12px (0.75rem) / Desktop 14px
-						(0.875rem) · LH 1.5
+						.mono-subtitle-3 · 600 · 14px (0.875rem) · LH 1.5
 					</span>
 					<p class="mono-subtitle-3 text-easton-blue-500">
 						spring.profiles.active=dev
@@ -203,8 +221,16 @@ import EastonChip from "../components/EastonChip.astro";
 
 				<div class="space-y-1 border-b border-easton-blue-100 pb-4">
 					<span class="mono-caption text-wand-brown-500">
-						.mono-body-1 · 400 · Mobile 14px (0.875rem) / Desktop 16px (1rem) ·
-						LH 1.5
+						.mono-body-main · 400 · 18px (1.125rem) · LH 1.5
+					</span>
+					<p class="mono-body-main text-obsidian-ink">
+						Cuerpo principal de código extendido a 18px con interlineado 1.5.
+					</p>
+				</div>
+
+				<div class="space-y-1 border-b border-easton-blue-100 pb-4">
+					<span class="mono-caption text-wand-brown-500">
+						.mono-body-1 · 400 · 16px (1rem) · LH 1.5
 					</span>
 					<p class="mono-body-1 text-obsidian-ink">
 						// Bloque de código o salida técnica con interlineado 1.5
@@ -213,8 +239,7 @@ import EastonChip from "../components/EastonChip.astro";
 
 				<div class="space-y-1 border-b border-easton-blue-100 pb-4">
 					<span class="mono-caption text-wand-brown-500">
-						.mono-body-2 · 400 · Mobile 12px (0.75rem) / Desktop 14px (0.875rem)
-						· LH 1.5
+						.mono-body-2 · 400 · 14px (0.875rem) · LH 1.5
 					</span>
 					<p class="mono-body-2 text-obsidian-ink">
 						docker compose up -d --build
@@ -223,23 +248,21 @@ import EastonChip from "../components/EastonChip.astro";
 
 				<div class="space-y-1 border-b border-easton-blue-100 pb-4">
 					<span class="mono-caption text-wand-brown-500">
-						.mono-text-button · 600 · Mobile 14px (0.875rem) / Desktop 16px
-						(1rem) · LH 1.5
+						.mono-text-button · 600 · 16px (1rem) · LH 1.5
 					</span>
 					<p class="mono-text-button text-mashle-red-500">[ RUN_TESTS ]</p>
 				</div>
 
 				<div class="space-y-1 border-b border-easton-blue-100 pb-4">
 					<span class="mono-caption text-wand-brown-500">
-						.mono-caption · 400 · Mobile 10px (0.625rem) / Desktop 12px
-						(0.75rem) · LH 1.5
+						.mono-caption · 400 · 12px (0.75rem) · LH 1.5
 					</span>
 					<p class="mono-caption text-wand-brown-500">v2.4.0 · build #1084</p>
 				</div>
 
 				<div class="space-y-1 md:col-span-2">
 					<span class="mono-caption text-wand-brown-500">
-						.mono-overline · 500 · 10px (0.625rem) · LH 1.5
+						.mono-overline · 500 · 12px (0.75rem) · LH 1.5
 					</span>
 					<p class="mono-overline text-easton-blue-500">
 						SYSTEM TELEMETRY · TERMINAL OUTPUT
@@ -249,8 +272,113 @@ import EastonChip from "../components/EastonChip.astro";
 		</section>
 	</div>
 
-	<!-- EASTON CHIP -->
-	<section class="space-y-6">
+	<!-- EXPERIENCE BADGE -->
+	<div class="mx-auto max-w-7xl space-y-12 my-10 border-b border-easton-blue-200 pb-6">
+		<section class="space-y-6">
+			<header class="mb-10">
+				<span class="inline-block rounded bg-lunar-yellow-100 px-3 py-1 font-mono text-xs font-semibold text-easton-blue-500">
+					Components · ShadowBadge
+				</span>
+				<h2 class="mt-3 font-display text-3xl font-bold text-mashle-red-500">
+					Muestrario de ShadowBadge
+				</h2>
+			</header>
+
+			<div class="space-y-8 rounded-2xl border border-easton-blue-200 bg-vellum-sheet p-6">
+				<!-- Soft + Filled -->
+				<div class="space-y-3 border-b border-easton-blue-100 pb-6">
+					<span class="mono-caption block text-wand-brown-500">
+						variant="soft" · style="filled" · size="md" · Colors
+					</span>
+					<div class="flex flex-wrap items-center gap-3">
+						<ShadowBadge color="mashle-red" variant="soft" style="filled">
+							5 años de experiencia
+						</ShadowBadge>
+						<ShadowBadge color="easton-blue" variant="soft" style="filled">
+							5 años de experiencia
+						</ShadowBadge>
+						<ShadowBadge color="wand-brown" variant="soft" style="filled">
+							5 años de experiencia
+						</ShadowBadge>
+						<ShadowBadge color="lunar-yellow" variant="soft" style="filled">
+							5 años de experiencia
+						</ShadowBadge>
+					</div>
+				</div>
+
+				<!-- Solid + Filled -->
+				<div class="space-y-3 border-b border-easton-blue-100 pb-6">
+					<span class="mono-caption block text-wand-brown-500">
+						variant="solid" · style="filled" · size="md" · Colors
+					</span>
+					<div class="flex flex-wrap items-center gap-3">
+						<ShadowBadge color="mashle-red" variant="solid" style="filled">
+							5 años de experiencia
+						</ShadowBadge>
+						<ShadowBadge color="easton-blue" variant="solid" style="filled">
+							5 años de experiencia
+						</ShadowBadge>
+						<ShadowBadge color="wand-brown" variant="solid" style="filled">
+							5 años de experiencia
+						</ShadowBadge>
+						<ShadowBadge color="lunar-yellow" variant="solid" style="filled">
+							5 años de experiencia
+						</ShadowBadge>
+					</div>
+				</div>
+
+				<!-- Solid + Outlined -->
+				<div class="space-y-3 border-b border-easton-blue-100 pb-6">
+					<span class="mono-caption block text-wand-brown-500">
+						variant="solid" · style="outlined" · size="md" · Colors
+					</span>
+					<div class="flex flex-wrap items-center gap-3">
+						<ShadowBadge color="mashle-red" variant="solid" style="outlined">
+							5 años de experiencia
+						</ShadowBadge>
+						<ShadowBadge color="easton-blue" variant="solid" style="outlined">
+							5 años de experiencia
+						</ShadowBadge>
+						<ShadowBadge color="wand-brown" variant="solid" style="outlined">
+							5 años de experiencia
+						</ShadowBadge>
+						<ShadowBadge color="lunar-yellow" variant="solid" style="outlined">
+							5 años de experiencia
+						</ShadowBadge>
+					</div>
+				</div>
+
+				<!-- Label personalizado y sin estrellas -->
+				<div class="space-y-3 border-b border-easton-blue-100 pb-6">
+					<span class="mono-caption block text-wand-brown-500">
+						label personalizado · stars={false} · size="sm"
+					</span>
+					<div class="flex flex-wrap items-center gap-3">
+						<ShadowBadge
+							color="easton-blue"
+							variant="solid"
+							style="filled"
+							size="sm"
+							stars={false}
+							label="Senior Developer"
+						/>
+						<ShadowBadge
+							color="wand-brown"
+							variant="solid"
+							style="outlined"
+							size="sm"
+							stars={false}
+							label="Tech Lead"
+						/>
+					</div>
+				</div>
+			</div>
+		</section>
+	</div>
+
+	<div class="mx-auto max-w-7xl space-y-12 my-10 border-b border-easton-blue-200 pb-6">
+		<!-- EASTON CHIP -->
+		<section class="space-y-6">
 		<header class="mb-10">
 			<span class="inline-block rounded bg-lunar-yellow-100 px-3 py-1 font-mono text-xs font-semibold text-easton-blue-500">
 				Components · EastonChip
@@ -406,100 +534,7 @@ import EastonChip from "../components/EastonChip.astro";
 			</div>
 		</div>
 	</section>
-
-	<div class="mx-auto max-w-7xl space-y-4 my-10 border-b border-easton-blue-200 pb-6">
-		<header class="mb-10">
-			<span class="inline-block rounded bg-lunar-yellow-100 px-3 py-1 font-mono text-xs font-semibold text-easton-blue-500">
-				CHIPS
-			</span>
-			<h1 class="mt-3 font-display text-3xl font-bold text-mashle-red-500">
-				Muestrario de Chips
-			</h1>
-			<p class="mt-2 font-sans text-base text-easton-blue-500">
-				Pasa el cursor y mantén presionado en cada chip para verificar estados
-				<span class="font-mono text-sm">hover</span> y
-				<span class="font-mono text-sm">active</span>.
-			</p>
-		</header>
-
-		<!-- Variante 1 · .mono-body-2 -->
-		<div class="space-y-4">
-			<div class="mb-2">
-				<span class="mono-overline text-wand-brown-500">
-					Variante 1 · .mono-body-2
-				</span>
-			</div>
-
-			<div class="flex flex-wrap items-center gap-3">
-				<Chip size="md" variant="soft" color="mashle-red">
-					Java
-				</Chip>
-				<Chip size="md" variant="soft" color="easton-blue">
-					React
-				</Chip>
-				<Chip size="md" variant="soft" color="wand-brown">
-					MySQL
-				</Chip>
-				<Chip size="md" variant="soft" color="lunar-yellow">
-					TypeScript
-				</Chip>
-			</div>
-
-			<div class="flex flex-wrap items-center gap-3">
-				<Chip size="md" variant="solid" color="mashle-red">
-					Java
-				</Chip>
-				<Chip size="md" variant="solid" color="easton-blue">
-					React
-				</Chip>
-				<Chip size="md" variant="solid" color="wand-brown">
-					MySQL
-				</Chip>
-				<Chip size="md" variant="solid" color="lunar-yellow">
-					TypeScript
-				</Chip>
-			</div>
-		</div>
-
-		<!-- Variante 2 · .mono-caption -->
-		<div class="mt-8 space-y-4">
-			<div class="mb-2">
-				<span class="mono-overline text-wand-brown-500">
-					Variante 2 · .mono-caption
-				</span>
-			</div>
-
-			<div class="flex flex-wrap items-center gap-3">
-				<Chip size="sm" variant="soft" color="mashle-red">
-					Java
-				</Chip>
-				<Chip size="sm" variant="soft" color="easton-blue">
-					React
-				</Chip>
-				<Chip size="sm" variant="soft" color="wand-brown">
-					MySQL
-				</Chip>
-				<Chip size="sm" variant="soft" color="lunar-yellow">
-					TypeScript
-				</Chip>
-			</div>
-
-			<div class="flex flex-wrap items-center gap-3">
-				<Chip size="sm" variant="solid" color="mashle-red">
-					Java
-				</Chip>
-				<Chip size="sm" variant="solid" color="easton-blue">
-					React
-				</Chip>
-				<Chip size="sm" variant="solid" color="wand-brown">
-					MySQL
-				</Chip>
-				<Chip size="sm" variant="solid" color="lunar-yellow">
-					TypeScript
-				</Chip>
-			</div>
-			</div>
-		</div>
+	</div>
 
 		<!-- CHIPS · TODAS LAS VARIANTES -->
 		<div class="mx-auto max-w-7xl space-y-4 my-10 border-b border-easton-blue-200 pb-6">
@@ -516,7 +551,14 @@ import EastonChip from "../components/EastonChip.astro";
 					<span class="font-mono text-sm">solid</span>) ×{" "}
 					<span class="font-mono text-sm">style</span> (
 					<span class="font-mono text-sm">filled</span>,{" "}
-					<span class="font-mono text-sm">outlined</span>) en los 4 colores.
+					<span class="font-mono text-sm">outlined</span>) ×{" "}
+					<span class="font-mono text-sm">size</span> (
+					<span class="font-mono text-sm">md</span>,{" "}
+					<span class="font-mono text-sm">sm</span>) en los 4 colores, más los
+					valores de <span class="font-mono text-sm">weight</span> y{" "}
+					<span class="font-mono text-sm">case</span>. La variante{" "}
+					<span class="font-mono text-sm">soft</span> solo admite estilo{" "}
+					<span class="font-mono text-sm">filled</span>.
 				</p>
 			</header>
 
@@ -536,27 +578,6 @@ import EastonChip from "../components/EastonChip.astro";
 						Wand Brown
 					</Chip>
 					<Chip color="lunar-yellow" variant="soft" style="filled">
-						Lunar Yellow
-					</Chip>
-				</div>
-			</div>
-
-			<!-- Soft + Outlined -->
-			<div class="space-y-3 border-b border-easton-blue-100 pb-6">
-				<span class="mono-caption block text-wand-brown-500">
-					variant="soft" · style="outlined" · size="md" · Colors
-				</span>
-				<div class="flex flex-wrap items-center gap-3">
-					<Chip color="mashle-red" variant="soft" style="outlined">
-						Mashle Red
-					</Chip>
-					<Chip color="easton-blue" variant="soft" style="outlined">
-						Easton Blue
-					</Chip>
-					<Chip color="wand-brown" variant="soft" style="outlined">
-						Wand Brown
-					</Chip>
-					<Chip color="lunar-yellow" variant="soft" style="outlined">
 						Lunar Yellow
 					</Chip>
 				</div>
@@ -600,6 +621,28 @@ import EastonChip from "../components/EastonChip.astro";
 					</Chip>
 					<Chip color="lunar-yellow" variant="solid" style="outlined">
 						Lunar Yellow
+					</Chip>
+				</div>
+			</div>
+
+			<!-- Defaults -->
+			<div class="space-y-3 border-b border-easton-blue-100 pb-6">
+				<span class="mono-caption block text-wand-brown-500">
+					defaults · variant="soft" · style="filled" · size="md" ·
+					weight="medium" · case="uppercase"
+				</span>
+				<div class="flex flex-wrap items-center gap-3">
+					<Chip color="mashle-red">
+						Default Soft Filled
+					</Chip>
+					<Chip color="easton-blue">
+						Default Soft Filled
+					</Chip>
+					<Chip color="wand-brown">
+						Default Soft Filled
+					</Chip>
+					<Chip color="lunar-yellow">
+						Default Soft Filled
 					</Chip>
 				</div>
 			</div>
