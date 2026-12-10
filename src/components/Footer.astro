@@ -3,6 +3,7 @@ import EastonChip from "./EastonChip.astro";
 import avatar from "../assets/argie-mashle-avatar.avif";
 
 const currentYear = new Date().getFullYear();
+const isHome = Astro.url.pathname === "/" || Astro.url.pathname.endsWith("/index.html");
 
 interface FooterLink {
   label: string;
@@ -190,7 +191,12 @@ const socials: readonly FooterLink[] = [
           </a>
         ))}
         <a
-          href="/"
+          href={isHome ? "#" : "/"}
+          onclick={
+            isHome
+              ? "event.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' });"
+              : undefined
+          }
           class="mt-1 rounded border border-vellum-sheet/80 px-2.5 py-1 text-vellum-sheet transition-colors hover:border-lunar-yellow-500 hover:text-lunar-yellow-500 md:ml-3 md:mt-0"
         >
           Arriba ↑
