@@ -1,0 +1,399 @@
+---
+import type { ImageMetadata } from "astro";
+
+export interface LightboxSlide {
+  src: string | ImageMetadata;
+  alt: string;
+}
+
+interface Props {
+  id: string;
+  slides: LightboxSlide[];
+  ariaLabel?: string;
+}
+
+const { id, slides, ariaLabel = "Galería de proyectos" } = Astro.props;
+
+const normalizedSlides = slides.map((slide) => ({
+  src: typeof slide.src === "string" ? slide.src : slide.src.src,
+  alt: slide.alt,
+}));
+---
+
+<div
+  data-project-lightbox={id}
+  role="dialog"
+  aria-modal="true"
+  aria-label={ariaLabel}
+  class="fixed inset-0 z-50 hidden flex-col justify-between bg-obsidian-ink/85 px-3 py-4 text-chalk-paper backdrop-blur-xs sm:px-6 sm:py-6 md:px-8 md:py-8 transition-opacity duration-300 ease-out"
+>
+  <!-- Cabecera del modal: Contador (1 / N) + Botón cerrar -->
+  <div class="mx-auto flex w-full max-w-md items-center justify-between sm:max-w-2xl md:max-w-4xl lg:max-w-6xl">
+    <span
+      data-lightbox-counter
+      class="mono-body-2 text-xs font-semibold tracking-wider text-chalk-paper sm:text-sm"
+    >
+      1 / {normalizedSlides.length}
+    </span>
+
+    <button
+      type="button"
+      data-lightbox-close
+      aria-label="Cerrar galería"
+      class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-chalk-paper/35 bg-obsidian-ink/65 text-chalk-paper transition-colors hover:border-lunar-yellow-500 hover:bg-easton-blue-500 hover:text-lunar-yellow-500 sm:h-10 sm:w-10"
+    >
+      <svg
+        class="h-4 w-4 sm:h-5 sm:w-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      >
+        <path d="M18 6L6 18M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Área central: Ventana ampliada con botones superpuestos en mobile y tablet -->
+  <div class="relative mx-auto my-auto flex w-full max-w-md items-center justify-center sm:max-w-2xl md:max-w-4xl lg:max-w-6xl lg:gap-6">
+    <!-- Botón anterior (flotante sobre el borde izquierdo de la ventana) -->
+    <button
+      type="button"
+      data-lightbox-prev
+      aria-label="Proyecto anterior"
+      class="absolute left-2.5 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-chalk-paper/45 bg-obsidian-ink/75 text-chalk-paper shadow-md transition-colors hover:border-lunar-yellow-500 hover:bg-easton-blue-500 hover:text-lunar-yellow-500 sm:left-3 sm:h-10 sm:w-10 md:left-4 md:h-11 md:w-11 lg:static lg:translate-y-0 lg:shrink-0 lg:bg-obsidian-ink/65"
+    >
+      <svg
+        class="h-4 w-4 sm:h-5 sm:w-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M15 18l-6-6 6-6" />
+      </svg>
+    </button>
+
+    <!-- Ventana estilo navegador ampliada -->
+    <div
+      data-lightbox-window
+      class="w-full max-w-sm overflow-hidden rounded-xl border border-easton-blue-500 bg-vellum-sheet text-obsidian-ink shadow-[4px_4px_0_0_var(--color-easton-blue-500)] sm:max-w-xl sm:rounded-2xl sm:shadow-[6px_6px_0_0_var(--color-easton-blue-500)] md:max-w-3xl md:shadow-[8px_8px_0_0_var(--color-easton-blue-500)] lg:max-w-4xl"
+    >
+      <!-- Barra superior de navegador -->
+      <div class="flex items-center justify-between border-b border-easton-blue-500 bg-vellum-sheet px-3 py-1.5 sm:px-4 sm:py-2.5 md:px-5 md:py-3">
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <span
+            class="h-2 w-2 rounded-full bg-mashle-red-500 sm:h-2.5 sm:w-2.5 md:h-3 md:w-3"
+            aria-hidden="true"
+          />
+          <span
+            class="h-2 w-2 rounded-full bg-lunar-yellow-500 sm:h-2.5 sm:w-2.5 md:h-3 md:w-3"
+            aria-hidden="true"
+          />
+          <span
+            class="h-2 w-2 rounded-full bg-emerald-500 sm:h-2.5 sm:w-2.5 md:h-3 md:w-3"
+            aria-hidden="true"
+          />
+        </div>
+        <h5
+          data-lightbox-caption
+          class="font-display font-bold truncate pl-3 text-easton-blue-500 sm:pl-4 text-sm sm:text-base"
+        >
+          {normalizedSlides[0]?.alt}
+        </h5>
+      </div>
+
+      <!-- Imagen del proyecto -->
+      <div class="max-h-[46vh] w-full overflow-auto bg-vellum-sheet sm:max-h-[60vh] md:max-h-[64vh] lg:max-h-[62vh]">
+        <img
+          data-lightbox-img
+          src={normalizedSlides[0]?.src}
+          alt={normalizedSlides[0]?.alt}
+          draggable="false"
+          class="mx-auto block max-h-[46vh] w-full object-contain sm:max-h-[60vh] md:max-h-[64vh] lg:max-h-[62vh]"
+        />
+      </div>
+    </div>
+
+    <!-- Botón siguiente (flotante sobre el borde derecho de la ventana) -->
+    <button
+      type="button"
+      data-lightbox-next
+      aria-label="Siguiente proyecto"
+      class="absolute right-2.5 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-chalk-paper/45 bg-obsidian-ink/75 text-chalk-paper shadow-md transition-colors hover:border-lunar-yellow-500 hover:bg-easton-blue-500 hover:text-lunar-yellow-500 sm:right-3 sm:h-10 sm:w-10 md:right-4 md:h-11 md:w-11 lg:static lg:translate-y-0 lg:shrink-0 lg:bg-obsidian-ink/65"
+    >
+      <svg
+        class="h-4 w-4 sm:h-5 sm:w-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M9 18l6-6-6-6" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Tira inferior de miniaturas -->
+  <div
+    data-lightbox-thumbs
+    class="mx-auto flex w-full max-w-md scroll-smooth items-center justify-start gap-2 overflow-x-auto px-1.5 py-1.5 sm:max-w-2xl sm:gap-2.5 md:max-w-4xl md:gap-3"
+  >
+    {normalizedSlides.map((slide, index) => (
+      <button
+        type="button"
+        data-lightbox-thumb
+        data-index={index}
+        data-src={slide.src}
+        data-alt={slide.alt}
+        aria-label={`Ver proyecto ${index + 1}: ${slide.alt}`}
+        class="lightbox-thumb group w-16 shrink-0 cursor-pointer overflow-hidden rounded-md border border-chalk-paper/30 bg-vellum-sheet opacity-60 transition-all hover:opacity-100 sm:w-20 sm:rounded-lg md:w-24"
+      >
+        <div class="flex items-center gap-1 border-b border-easton-blue-500/40 bg-vellum-sheet px-1.5 py-0.5 sm:py-1">
+          <span
+            class="h-1.5 w-1.5 rounded-full bg-mashle-red-500"
+            aria-hidden="true"
+          />
+          <span
+            class="h-1.5 w-1.5 rounded-full bg-lunar-yellow-500"
+            aria-hidden="true"
+          />
+          <span
+            class="h-1.5 w-1.5 rounded-full bg-emerald-500"
+            aria-hidden="true"
+          />
+        </div>
+        <div class="aspect-video w-full overflow-hidden">
+          <img
+            src={slide.src}
+            alt=""
+            draggable="false"
+            class="h-full w-full object-cover object-top"
+          />
+        </div>
+      </button>
+    ))}
+  </div>
+</div>
+
+<style>
+  .lightbox-thumb[data-active="true"] {
+    opacity: 1;
+    border-color: var(--color-lunar-yellow-500);
+    box-shadow: 0 0 0 2px var(--color-lunar-yellow-500);
+    transform: translateY(-2px);
+  }
+
+  /* Ocultar barra de scroll en la tira de miniaturas */
+  [data-lightbox-thumbs] {
+    scrollbar-width: none; /* Firefox */
+  }
+  [data-lightbox-thumbs]::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Edge */
+  }
+</style>
+
+<script>
+  function initProjectLightboxes() {
+    const lightboxes = document.querySelectorAll<HTMLElement>(
+      "[data-project-lightbox]",
+    );
+
+    lightboxes.forEach((lightbox) => {
+      if (lightbox.dataset.initialized === "true") return;
+      lightbox.dataset.initialized = "true";
+
+      const id = lightbox.dataset.projectLightbox;
+      if (!id) return;
+
+      if (lightbox.parentElement !== document.body) {
+        document.body.appendChild(lightbox);
+      }
+
+      const lightboxImg = lightbox.querySelector<HTMLImageElement>(
+        "[data-lightbox-img]",
+      );
+      const lightboxCounter = lightbox.querySelector<HTMLElement>(
+        "[data-lightbox-counter]",
+      );
+      const lightboxCaption = lightbox.querySelector<HTMLElement>(
+        "[data-lightbox-caption]",
+      );
+      const lightboxWindow = lightbox.querySelector<HTMLElement>(
+        "[data-lightbox-window]",
+      );
+      const closeBtn = lightbox.querySelector<HTMLButtonElement>(
+        "[data-lightbox-close]",
+      );
+      const prevBtn = lightbox.querySelector<HTMLButtonElement>(
+        "[data-lightbox-prev]",
+      );
+      const nextBtn = lightbox.querySelector<HTMLButtonElement>(
+        "[data-lightbox-next]",
+      );
+      const thumbs = Array.from(
+        lightbox.querySelectorAll<HTMLButtonElement>("[data-lightbox-thumb]"),
+      );
+      const thumbsContainer = lightbox.querySelector<HTMLElement>(
+        "[data-lightbox-thumbs]",
+      );
+
+      const slidesData = thumbs.map((thumb) => ({
+        src: thumb.dataset.src || "",
+        alt: thumb.dataset.alt || "",
+      }));
+
+      const total = slidesData.length;
+      if (total === 0) return;
+
+      let isOpen = false;
+      let currentIndex = 0;
+      const swipeThreshold = 35;
+
+      function scrollThumbIntoView(index: number, instant = false) {
+        if (!thumbsContainer) return;
+
+        if (index === 0) {
+          thumbsContainer.scrollTo({
+            left: 0,
+            behavior: instant ? "auto" : "smooth",
+          });
+          return;
+        }
+
+        const activeThumb = thumbs[index];
+        if (!activeThumb) return;
+
+        const containerRect = thumbsContainer.getBoundingClientRect();
+        const thumbRect = activeThumb.getBoundingClientRect();
+
+        // Posición real de la miniatura dentro del área scrollable
+        const currentThumbLeftInScroll =
+          thumbRect.left - containerRect.left + thumbsContainer.scrollLeft;
+
+        const targetScrollLeft =
+          currentThumbLeftInScroll -
+          (containerRect.width - thumbRect.width) / 2;
+
+        const maxScroll = thumbsContainer.scrollWidth - containerRect.width;
+        const clampedScroll = Math.max(
+          0,
+          Math.min(targetScrollLeft, maxScroll),
+        );
+
+        thumbsContainer.scrollTo({
+          left: clampedScroll,
+          behavior: instant ? "auto" : "smooth",
+        });
+      }
+
+      function updateSlide(index: number, instantScroll = false) {
+        currentIndex = (index + total) % total;
+        const current = slidesData[currentIndex];
+        if (!current || !lightboxImg) return;
+
+        lightboxImg.src = current.src;
+        lightboxImg.alt = current.alt;
+
+        if (lightboxCounter) {
+          lightboxCounter.textContent = `${currentIndex + 1} / ${total}`;
+        }
+        if (lightboxCaption) {
+          lightboxCaption.textContent = current.alt;
+        }
+
+        thumbs.forEach((thumb, idx) => {
+          thumb.dataset.active = idx === currentIndex ? "true" : "false";
+        });
+
+        requestAnimationFrame(() => {
+          scrollThumbIntoView(currentIndex, instantScroll);
+        });
+
+        window.dispatchEvent(
+          new CustomEvent("project-lightbox:change", {
+            detail: { id, index: currentIndex },
+          }),
+        );
+      }
+
+      function open(index = 0) {
+        isOpen = true;
+        lightbox.classList.remove("hidden");
+        lightbox.classList.add("flex");
+        lightbox.classList.add("opacity-0");
+        lightbox.classList.remove("opacity-100");
+        // Forzar reflow para que la transición de opacidad se aplique
+        void lightbox.offsetHeight;
+        lightbox.classList.remove("opacity-0");
+        lightbox.classList.add("opacity-100");
+        document.body.style.overflow = "hidden";
+        updateSlide(index, true);
+      }
+
+      function close() {
+        if (!isOpen) return;
+        isOpen = false;
+        lightbox.classList.remove("opacity-100");
+        lightbox.classList.add("opacity-0");
+        setTimeout(() => {
+          lightbox.classList.add("hidden");
+          lightbox.classList.remove("flex");
+          document.body.style.overflow = "";
+
+          window.dispatchEvent(
+            new CustomEvent("project-lightbox:close", {
+              detail: { id, index: currentIndex },
+            }),
+          );
+        }, 300);
+      }
+
+      window.addEventListener("project-lightbox:open", ((
+        e: CustomEvent<{ id: string; index?: number }>,
+      ) => {
+        if (e.detail?.id === id) {
+          open(e.detail.index ?? 0);
+        }
+      }) as EventListener);
+
+      closeBtn?.addEventListener("click", close);
+      prevBtn?.addEventListener("click", () => updateSlide(currentIndex - 1));
+      nextBtn?.addEventListener("click", () => updateSlide(currentIndex + 1));
+
+      thumbs.forEach((thumb, idx) => {
+        thumb.addEventListener("click", () => updateSlide(idx));
+      });
+
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) close();
+      });
+
+      window.addEventListener("keydown", (e) => {
+        if (!isOpen) return;
+        if (e.key === "Escape") close();
+        if (e.key === "ArrowLeft") updateSlide(currentIndex - 1);
+        if (e.key === "ArrowRight") updateSlide(currentIndex + 1);
+      });
+
+      let startX = 0;
+      lightboxWindow?.addEventListener("pointerdown", (e) => {
+        startX = e.clientX;
+      });
+      lightboxWindow?.addEventListener("pointerup", (e) => {
+        const diff = e.clientX - startX;
+        if (Math.abs(diff) >= swipeThreshold) {
+          updateSlide(diff < 0 ? currentIndex + 1 : currentIndex - 1);
+        }
+      });
+    });
+  }
+
+  initProjectLightboxes();
+  document.addEventListener("astro:page-load", initProjectLightboxes);
+</script>
