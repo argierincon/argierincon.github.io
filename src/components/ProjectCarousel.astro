@@ -1,0 +1,329 @@
+---
+import type { ImageMetadata } from "astro";
+
+export interface CarouselSlide {
+  src: string | ImageMetadata;
+  alt: string;
+}
+
+interface Props {
+  slides: CarouselSlide[];
+  /** Tiempo en milisegundos que la imagen principal permanece pausada en el centro */
+  intervalMs?: number;
+  /** ID del componente ProjectLightbox asociado para abrir al hacer clic */
+  lightboxId?: string;
+  class?: string;
+}
+
+const {
+  slides,
+  intervalMs = 3200,
+  lightboxId,
+  class: className = "",
+} = Astro.props;
+
+const normalizedSlides = slides.map((slide) => ({
+  src: typeof slide.src === "string" ? slide.src : slide.src.src,
+  alt: slide.alt,
+}));
+---
+
+<div
+  class:list={[
+    "project-orbit-carousel relative w-full cursor-grab overflow-hidden select-none active:cursor-grabbing",
+    className,
+  ]}
+  style="touch-action: pan-y;"
+  data-interval={intervalMs}
+  data-lightbox-target={lightboxId}
+  aria-roledescription="carrusel"
+>
+  <!-- Escenario del carrusel -->
+  <div class="relative mx-auto flex h-48 w-full max-w-2xl items-center justify-center sm:h-68 md:h-76 lg:h-52 xl:h-60">
+    {normalizedSlides.map((slide, index) => (
+      <article
+        data-carousel-item
+        data-index={index}
+        class="carousel-card absolute w-[64%] overflow-hidden rounded-xl border border-easton-blue-500 bg-vellum-sheet transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] sm:w-[62%] sm:rounded-2xl lg:w-[58%]"
+      >
+        <!-- Barra superior estilo navegador (3 puntos + línea divisoria de 1px) -->
+        <div class="flex items-center gap-1 border-b border-easton-blue-500 bg-vellum-sheet px-2.5 py-1.5 sm:gap-1.5 sm:px-3.5 sm:py-2 lg:px-2.5 lg:py-1.5">
+          <span
+            class="h-2 w-2 rounded-full bg-mashle-red-500 sm:h-2.5 sm:w-2.5 lg:h-2 lg:w-2"
+            aria-hidden="true"
+          />
+          <span
+            class="h-2 w-2 rounded-full bg-lunar-yellow-500 sm:h-2.5 sm:w-2.5 lg:h-2 lg:w-2"
+            aria-hidden="true"
+          />
+          <span
+            class="h-2 w-2 rounded-full bg-emerald-500 sm:h-2.5 sm:w-2.5 lg:h-2 lg:w-2"
+            aria-hidden="true"
+          />
+        </div>
+
+        <!-- Imagen del proyecto en proporción 16:9 -->
+        <div class="aspect-video w-full overflow-hidden bg-vellum-sheet">
+          <img
+            src={slide.src}
+            alt={slide.alt}
+            draggable="false"
+            class="pointer-events-none block h-full w-full object-cover object-top"
+            loading="lazy"
+          />
+        </div>
+      </article>
+    ))}
+  </div>
+</div>
+
+<style>
+  .carousel-card {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    will-change: transform, opacity;
+  }
+
+  /* Mobile (< 640px) */
+  .carousel-card[data-pos="center"] {
+    z-index: 30;
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    box-shadow: 4px 4px 0 0 var(--color-easton-blue-500);
+  }
+
+  .carousel-card[data-pos="left"] {
+    z-index: 20;
+    opacity: 0.96;
+    transform: translate3d(-34%, 3%, 0) scale(0.74);
+    box-shadow: 3px 3px 0 0 var(--color-easton-blue-500);
+  }
+
+  .carousel-card[data-pos="right"] {
+    z-index: 20;
+    opacity: 0.96;
+    transform: translate3d(34%, 3%, 0) scale(0.74);
+    box-shadow: 3px 3px 0 0 var(--color-easton-blue-500);
+  }
+
+  .carousel-card[data-pos="back"] {
+    z-index: 10;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(0, 6%, 0) scale(0.62);
+    box-shadow: none;
+  }
+
+  /* Tablet (640px - 1023px) */
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .carousel-card[data-pos="center"] {
+      box-shadow: 6px 6px 0 0 var(--color-easton-blue-500);
+    }
+
+    .carousel-card[data-pos="left"] {
+      transform: translate3d(-44%, 4%, 0) scale(0.78);
+      box-shadow: 4px 4px 0 0 var(--color-easton-blue-500);
+    }
+
+    .carousel-card[data-pos="right"] {
+      transform: translate3d(44%, 4%, 0) scale(0.78);
+      box-shadow: 4px 4px 0 0 var(--color-easton-blue-500);
+    }
+  }
+
+  /* Desktop (>= 1024px) */
+  @media (min-width: 1024px) {
+    .carousel-card[data-pos="center"] {
+      box-shadow: 5px 5px 0 0 var(--color-easton-blue-500);
+    }
+
+    .carousel-card[data-pos="left"] {
+      transform: translate3d(-46%, 3%, 0) scale(0.76);
+      box-shadow: 3px 3px 0 0 var(--color-easton-blue-500);
+    }
+
+    .carousel-card[data-pos="right"] {
+      transform: translate3d(46%, 3%, 0) scale(0.76);
+      box-shadow: 3px 3px 0 0 var(--color-easton-blue-500);
+    }
+  }
+
+  .carousel-card[data-pos="left"]:hover,
+  .carousel-card[data-pos="right"]:hover {
+    opacity: 1;
+  }
+</style>
+
+<script>
+  function initOrbitCarousels() {
+    const carousels = document.querySelectorAll<HTMLElement>(
+      ".project-orbit-carousel",
+    );
+
+    carousels.forEach((carousel) => {
+      if (carousel.dataset.initialized === "true") return;
+      carousel.dataset.initialized = "true";
+
+      const items = Array.from(
+        carousel.querySelectorAll<HTMLElement>("[data-carousel-item]"),
+      );
+      const total = items.length;
+      if (total === 0) return;
+
+      const intervalMs = Number(carousel.dataset.interval) || 3200;
+      const lightboxTargetId = carousel.dataset.lightboxTarget;
+      let activeIndex = 0;
+      let timer: number | undefined;
+      let isLightboxOpen = false;
+
+      // Variables para detectar clic simple vs arrastre
+      let isPointerDown = false;
+      let startX = 0;
+      let startY = 0;
+      let currentX = 0;
+      let didDrag = false;
+      const dragMoveThreshold = 8;
+      const swipeThreshold = 35;
+
+      function renderPositions() {
+        items.forEach((item, idx) => {
+          const diff = (idx - activeIndex + total) % total;
+
+          if (diff === 0) {
+            item.dataset.pos = "center";
+          } else if (diff === 1) {
+            item.dataset.pos = "right";
+          } else if (diff === total - 1) {
+            item.dataset.pos = "left";
+          } else {
+            item.dataset.pos = "back";
+          }
+        });
+      }
+
+      function nextSlide() {
+        activeIndex = (activeIndex + 1) % total;
+        renderPositions();
+      }
+
+      function prevSlide() {
+        activeIndex = (activeIndex - 1 + total) % total;
+        renderPositions();
+      }
+
+      function startAutoplay() {
+        stopAutoplay();
+        if (total > 1 && !isLightboxOpen) {
+          timer = window.setInterval(nextSlide, intervalMs);
+        }
+      }
+
+      function stopAutoplay() {
+        if (timer !== undefined) {
+          window.clearInterval(timer);
+          timer = undefined;
+        }
+      }
+
+      // Eventos Pointer para arrastrar en el carrusel
+      carousel.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0 && e.pointerType === "mouse") return;
+        isPointerDown = true;
+        didDrag = false;
+        startX = e.clientX;
+        startY = e.clientY;
+        currentX = e.clientX;
+        stopAutoplay();
+      });
+
+      window.addEventListener("pointermove", (e) => {
+        if (!isPointerDown) return;
+        currentX = e.clientX;
+        if (
+          Math.abs(currentX - startX) > dragMoveThreshold ||
+          Math.abs(e.clientY - startY) > dragMoveThreshold
+        ) {
+          didDrag = true;
+        }
+      });
+
+      function handlePointerEnd() {
+        if (!isPointerDown) return;
+        isPointerDown = false;
+
+        const deltaX = currentX - startX;
+
+        if (Math.abs(deltaX) >= swipeThreshold) {
+          if (deltaX < 0) {
+            nextSlide();
+          } else {
+            prevSlide();
+          }
+        }
+
+        if (!isLightboxOpen) {
+          startAutoplay();
+        }
+      }
+
+      window.addEventListener("pointerup", handlePointerEnd);
+      window.addEventListener("pointercancel", handlePointerEnd);
+
+      // Clic simple abre el visor externo si tiene lightboxId, o centra la tarjeta
+      items.forEach((item, idx) => {
+        item.addEventListener("click", () => {
+          if (didDrag) {
+            didDrag = false;
+            return;
+          }
+
+          if (lightboxTargetId) {
+            isLightboxOpen = true;
+            stopAutoplay();
+            window.dispatchEvent(
+              new CustomEvent("project-lightbox:open", {
+                detail: { id: lightboxTargetId, index: idx },
+              }),
+            );
+          } else if (idx !== activeIndex) {
+            activeIndex = idx;
+            renderPositions();
+            startAutoplay();
+          }
+        });
+      });
+
+      // Sincronización con el visor externo cuando cambia de foto o se cierra
+      if (lightboxTargetId) {
+        window.addEventListener("project-lightbox:change", ((
+          e: CustomEvent<{ id: string; index: number }>,
+        ) => {
+          if (e.detail?.id === lightboxTargetId) {
+            activeIndex = e.detail.index;
+            renderPositions();
+          }
+        }) as EventListener);
+
+        window.addEventListener("project-lightbox:close", ((
+          e: CustomEvent<{ id: string }>,
+        ) => {
+          if (e.detail?.id === lightboxTargetId) {
+            isLightboxOpen = false;
+            startAutoplay();
+          }
+        }) as EventListener);
+      }
+
+      carousel.addEventListener("mouseenter", stopAutoplay);
+      carousel.addEventListener("mouseleave", () => {
+        if (!isPointerDown && !isLightboxOpen) startAutoplay();
+      });
+
+      renderPositions();
+      startAutoplay();
+    });
+  }
+
+  initOrbitCarousels();
+  document.addEventListener("astro:page-load", initOrbitCarousels);
+</script>
