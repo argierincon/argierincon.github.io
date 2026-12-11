@@ -324,6 +324,7 @@ const normalizedSlides = slides.map((slide) => ({
 
       function open(index = 0) {
         isOpen = true;
+        updateSlide(index, true);
         lightbox.classList.remove("hidden");
         lightbox.classList.add("flex");
         lightbox.classList.add("opacity-0");
@@ -333,7 +334,6 @@ const normalizedSlides = slides.map((slide) => ({
         lightbox.classList.remove("opacity-0");
         lightbox.classList.add("opacity-100");
         document.body.style.overflow = "hidden";
-        updateSlide(index, true);
       }
 
       function close() {
