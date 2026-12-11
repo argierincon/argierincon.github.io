@@ -72,6 +72,21 @@ const projectSlides = [
     alt: "App para mostrar una cita motivadora diaria",
   },
 ];
+
+const personalSlides = [
+  {
+    src: argieKnitting.src,
+    alt: "Tejiendo y diseñando prendas a mano",
+  },
+  {
+    src: argieActing.src,
+    alt: "Preparando guion y personajes de teatro",
+  },
+  {
+    src: argieMeditating.src,
+    alt: "Practicando meditación y mindfulness",
+  },
+];
 ---
 
 <Layout
@@ -179,6 +194,12 @@ const projectSlides = [
             ariaLabel="Galería de proyectos destacados"
           />
 
+          <ProjectLightbox
+            id="about-personal-gallery"
+            slides={personalSlides}
+            ariaLabel="Galería de lado personal"
+          />
+
           <div class="flex flex-wrap items-center justify-center gap-2.5">
             <Chip size="sm" variant="solid" style="outlined" color="wand-brown">
               +21 Proyectos
@@ -220,8 +241,9 @@ const projectSlides = [
               <img
                 src={argieKnitting.src}
                 alt="Tejiendo y diseñando prendas a mano"
-                class="h-full w-full object-cover"
+                class="h-full w-full object-cover cursor-pointer"
                 loading="lazy"
+                onclick="window.dispatchEvent(new CustomEvent('project-lightbox:open', { detail: { id: 'about-personal-gallery', index: 0 } }))"
               />
             </div>
 
@@ -229,8 +251,9 @@ const projectSlides = [
               <img
                 src={argieActing.src}
                 alt="Preparando guion y personajes de teatro"
-                class="h-full w-full object-cover"
+                class="h-full w-full object-cover cursor-pointer"
                 loading="lazy"
+                onclick="window.dispatchEvent(new CustomEvent('project-lightbox:open', { detail: { id: 'about-personal-gallery', index: 1 } }))"
               />
             </div>
 
@@ -238,8 +261,9 @@ const projectSlides = [
               <img
                 src={argieMeditating.src}
                 alt="Practicando meditación y mindfulness"
-                class="h-full w-full object-cover"
+                class="h-full w-full object-cover cursor-pointer"
                 loading="lazy"
+                onclick="window.dispatchEvent(new CustomEvent('project-lightbox:open', { detail: { id: 'about-personal-gallery', index: 2 } }))"
               />
             </div>
           </div>
