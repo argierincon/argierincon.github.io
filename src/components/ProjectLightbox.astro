@@ -56,13 +56,13 @@ const normalizedSlides = slides.map((slide) => ({
   </div>
 
   <!-- Área central: Ventana ampliada con botones superpuestos en mobile y tablet -->
-  <div class="relative mx-auto my-auto flex w-full max-w-md items-center justify-center sm:max-w-2xl md:max-w-4xl lg:max-w-6xl lg:gap-6">
+  <div class="pointer-events-none relative mx-auto my-auto flex w-full max-w-md items-center justify-center sm:max-w-2xl md:max-w-4xl lg:max-w-6xl lg:gap-6">
     <!-- Botón anterior (flotante sobre el borde izquierdo de la ventana) -->
     <button
       type="button"
       data-lightbox-prev
       aria-label="Proyecto anterior"
-      class="absolute left-2.5 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-chalk-paper/45 bg-obsidian-ink/75 text-chalk-paper shadow-md transition-colors hover:border-lunar-yellow-500 hover:bg-easton-blue-500 hover:text-lunar-yellow-500 sm:left-3 sm:h-10 sm:w-10 md:left-4 md:h-11 md:w-11 lg:static lg:translate-y-0 lg:shrink-0 lg:bg-obsidian-ink/65"
+      class="pointer-events-auto absolute left-2.5 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-chalk-paper/45 bg-obsidian-ink/75 text-chalk-paper shadow-md transition-colors hover:border-lunar-yellow-500 hover:bg-easton-blue-500 hover:text-lunar-yellow-500 sm:left-3 sm:h-10 sm:w-10 md:left-4 md:h-11 md:w-11 lg:static lg:translate-y-0 lg:shrink-0 lg:bg-obsidian-ink/65"
     >
       <svg
         class="h-4 w-4 sm:h-5 sm:w-5"
@@ -80,7 +80,7 @@ const normalizedSlides = slides.map((slide) => ({
     <!-- Ventana estilo navegador ampliada -->
     <div
       data-lightbox-window
-      class="w-full max-w-sm overflow-hidden rounded-xl border border-easton-blue-500 bg-vellum-sheet text-obsidian-ink shadow-[4px_4px_0_0_var(--color-easton-blue-500)] sm:max-w-xl sm:rounded-2xl sm:shadow-[6px_6px_0_0_var(--color-easton-blue-500)] md:max-w-3xl md:shadow-[8px_8px_0_0_var(--color-easton-blue-500)] lg:max-w-4xl"
+      class="pointer-events-auto w-full max-w-sm overflow-hidden rounded-xl border border-easton-blue-500 bg-vellum-sheet text-obsidian-ink shadow-[4px_4px_0_0_var(--color-easton-blue-500)] sm:max-w-xl sm:rounded-2xl sm:shadow-[6px_6px_0_0_var(--color-easton-blue-500)] md:max-w-3xl md:shadow-[8px_8px_0_0_var(--color-easton-blue-500)] lg:max-w-4xl"
     >
       <!-- Barra superior de navegador -->
       <div class="flex items-center justify-between border-b border-easton-blue-500 bg-vellum-sheet px-3 py-1.5 sm:px-4 sm:py-2.5 md:px-5 md:py-3">
@@ -123,7 +123,7 @@ const normalizedSlides = slides.map((slide) => ({
       type="button"
       data-lightbox-next
       aria-label="Siguiente proyecto"
-      class="absolute right-2.5 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-chalk-paper/45 bg-obsidian-ink/75 text-chalk-paper shadow-md transition-colors hover:border-lunar-yellow-500 hover:bg-easton-blue-500 hover:text-lunar-yellow-500 sm:right-3 sm:h-10 sm:w-10 md:right-4 md:h-11 md:w-11 lg:static lg:translate-y-0 lg:shrink-0 lg:bg-obsidian-ink/65"
+      class="pointer-events-auto absolute right-2.5 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-chalk-paper/45 bg-obsidian-ink/75 text-chalk-paper shadow-md transition-colors hover:border-lunar-yellow-500 hover:bg-easton-blue-500 hover:text-lunar-yellow-500 sm:right-3 sm:h-10 sm:w-10 md:right-4 md:h-11 md:w-11 lg:static lg:translate-y-0 lg:shrink-0 lg:bg-obsidian-ink/65"
     >
       <svg
         class="h-4 w-4 sm:h-5 sm:w-5"
