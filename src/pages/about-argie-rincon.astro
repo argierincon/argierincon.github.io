@@ -216,7 +216,7 @@ const projectSlides = [
         <!-- Collage de 3 paneles inclinados -->
         <div class="lg:col-span-6">
           <div class="grid grid-cols-3 gap-0">
-            <div class="h-56 overflow-hidden clip-left mx-[-2px] sm:h-64">
+            <div class="h-56 overflow-hidden clip-left rounded-tl-xl rounded-bl-xl rounded-tr-0 rounded-br-0 mx-[-5%] sm:mx-[-6%] lg:mx-[-5%] sm:h-64">
               <img
                 src={argieKnitting.src}
                 alt="Tejiendo y diseñando prendas a mano"
@@ -225,7 +225,7 @@ const projectSlides = [
               />
             </div>
 
-            <div class="h-56 overflow-hidden clip-center mx-[-2px] sm:h-64">
+            <div class="h-56 overflow-hidden clip-center mx-[-5%] sm:mx-[-6%] lg:mx-[-5%] sm:h-64">
               <img
                 src={argieActing.src}
                 alt="Preparando guion y personajes de teatro"
@@ -234,7 +234,7 @@ const projectSlides = [
               />
             </div>
 
-            <div class="h-56 overflow-hidden clip-right mx-[-2px] sm:h-64">
+            <div class="h-56 overflow-hidden clip-right mx-[-5%] sm:mx-[-6%] lg:mx-[-5%] sm:h-64">
               <img
                 src={argieMeditating.src}
                 alt="Practicando meditación y mindfulness"
@@ -299,13 +299,13 @@ const projectSlides = [
 
   <style>
     .clip-left {
-      clip-path: polygon(0 0, 100% 0%, 90% 100%, 0% 100%);
+      clip-path: polygon(0 0, 100% 0%, 85% 100%, 0% 100%);
     }
     .clip-center {
-      clip-path: polygon(10% 0%, 100% 0%, 90% 100%, 0% 100%);
+      clip-path: polygon(15% 0%, 100% 0%, 85% 100%, 0% 100%);
     }
     .clip-right {
-      clip-path: polygon(10% 0%, 100% 0%, 100% 100%, 0% 100%);
+      clip-path: polygon(15% 0%, 100% 0%, 100% 100%, 0% 100%);
     }
   </style>
 </Layout>
