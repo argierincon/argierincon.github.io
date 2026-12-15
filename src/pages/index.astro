@@ -1,24 +1,5 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import HeroBanner from "../components/sections/HeroBanner.astro";
-import About from "../components/sections/About.astro";
-import Experience from "../components/sections/Experience.astro";
-import Stack from "../components/sections/Stack.astro";
-import Projects from "../components/sections/Projects.astro";
-import Education from "../components/sections/Education.astro";
-import Contact from "../components/sections/Contact.astro";
+import HomePage from "../components/pages/HomePage.astro";
 ---
 
-<Layout
-	description="Argie Rincón, Full Stack Java Developer: convierto ideas en productos digitales con Java, Spring Boot, React y Vue, arquitectura limpia y APIs REST."
->
-	<div class="space-y-20 md:space-y-24 lg:space-y-[10rem]">
-		<HeroBanner />
-		<About />
-		<Experience />
-		<Stack />
-		<Projects />
-		<Education />
-		<Contact />
-	</div>
-</Layout>
+<HomePage lang="es" />

@@ -1,0 +1,271 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import argieWaving from "../../assets/argie-mashle-waving.avif";
+import lucumaUpcLandings from "../../assets/carousel/LUCUMA - UPC LANDINGS.avif";
+import lucumaUpnPortal from "../../assets/carousel/LUCUMA - UPN PORTAL.avif";
+import jwork from "../../assets/carousel/JWORK.avif";
+import bloozOrders from "../../assets/carousel/BLOOZ - ORDERS.avif";
+import securetecPort from "../../assets/carousel/SECURITEC PORT.avif";
+import myTimer from "../../assets/carousel/MY TIMER.avif";
+import listenLoop from "../../assets/carousel/LISTEN LOOP.avif";
+import cerebroQuotes from "../../assets/carousel/CEREZO QUOTES.avif";
+import coderplace from "../../assets/carousel/CODERPLACE.avif";
+import ransaHubsmart from "../../assets/carousel/RANSA - HUBSMART.avif";
+import bloozRoutes from "../../assets/carousel/BLOOZ - ROUTES.avif";
+import transparencia from "../../assets/carousel/TRANSPARENCIA.avif";
+import argieKnitting from "../../assets/argie-mashle-avatar-knitting.avif";
+import argieActing from "../../assets/argie-mashle-avatar-acting.avif";
+import argieMeditating from "../../assets/argie-mashle-avatar-meditating.avif";
+import ShadowBadge from "../ShadowBadge.astro";
+import Chip from "../Chip.astro";
+import ActionButton from "../ActionButton.astro";
+import ProjectCarousel from "../ProjectCarousel.astro";
+import ProjectLightbox from "../ProjectLightbox.astro";
+import RichText from "../RichText.astro";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { useTranslations } from "../../i18n/utils";
+import { getAbout } from "../../data/about";
+import type { Lang } from "../../i18n/config";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const about = getAbout(lang);
+const contactHref = `${getRelativeLocaleUrl(lang, "/").replace(/\/$/, "")}/#contacto`;
+
+const projectSlides = [
+  coderplace,
+  ransaHubsmart,
+  transparencia,
+  bloozOrders,
+  bloozRoutes,
+  lucumaUpcLandings,
+  lucumaUpnPortal,
+  securetecPort,
+  jwork,
+  myTimer,
+  listenLoop,
+  cerebroQuotes,
+].map((image, index) => ({
+  src: image.src,
+  alt: about.projectSlideAlts[index],
+}));
+
+const personalSlides = [
+  argieKnitting,
+  argieActing,
+  argieMeditating,
+].map((image, index) => ({
+  src: image.src,
+  alt: about.personalSlideAlts[index],
+}));
+---
+
+<Layout
+  lang={lang}
+  title={t("meta.about.title")}
+  description={t("meta.about.description")}
+>
+  <section class="container-sections space-y-6 py-12 text-obsidian-ink">
+    <!-- 1. Encabezado + Badge + Ilustración principal -->
+    <div class="grid items-center gap-8 lg:grid-cols-12">
+      <div class="space-y-6 lg:col-span-7">
+        <h2 class="uppercase text-mashle-red-500">
+          {about.header.greeting} <br /> {about.header.name}
+        </h2>
+
+        <p class="subtitle-main max-w-2xl font-semibold text-easton-blue-500">
+          {about.header.subtitle}
+        </p>
+
+        <!-- Badge con sombra dura -->
+        <div class="pt-1">
+          <ShadowBadge
+            color="lunar-yellow"
+            variant="solid"
+            style="filled"
+            weight="bold"
+            label={about.header.badge}
+            stars={true}
+          />
+        </div>
+      </div>
+
+      <div class="lg:col-span-4">
+        <div class="mx-auto max-w-sm overflow-hidden rounded-tl-[0.625rem] rounded-tr-[3rem] rounded-br-[0.625rem] rounded-bl-[3rem] bg-vellum-sheet">
+          <img
+            src={argieWaving.src}
+            alt={about.header.imageAlt}
+            class="h-full w-full object-cover"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Trayectoria + Mockup de proyectos + Chips -->
+    <div class="space-y-6 mb-12">
+      <div>
+        <Chip size="md" variant="solid" style="filled" color="wand-brown">
+          {about.trajectory.chip}
+        </Chip>
+      </div>
+
+      <!-- Primer párrafo a ancho completo encima de la fila dividida -->
+      <p class="body-1 mb-3 lg:mb-[10px] xl:mb-[-10px]">
+        <RichText segments={about.trajectory.intro} />
+      </p>
+
+      <!-- Fila inferior: párrafos 2 y 3 a la izquierda + carrusel y chips a la derecha -->
+      <div class="grid items-center gap-8 lg:grid-cols-12">
+        <div class="space-y-3 lg:col-span-6">
+          <p class="body-1">
+            <RichText
+              segments={about.trajectory.projects}
+              tone="text-wand-brown-600"
+            />
+          </p>
+
+          <p class="body-1">
+            <RichText
+              segments={about.trajectory.leadership}
+              tone="text-wand-brown-600"
+            />
+          </p>
+        </div>
+
+        <div class="space-y-6 lg:col-span-6">
+          <ProjectCarousel
+            slides={projectSlides}
+            intervalMs={2000}
+            lightboxId="about-projects-gallery"
+            lang={lang}
+          />
+
+          <!-- Visor modal reutilizable (puede ir al final de la sección o de la página) -->
+          <ProjectLightbox
+            id="about-projects-gallery"
+            slides={projectSlides}
+            ariaLabel={about.trajectory.galleryAria}
+            lang={lang}
+          />
+
+          <ProjectLightbox
+            id="about-personal-gallery"
+            slides={personalSlides}
+            ariaLabel={about.personal.galleryAria}
+            lang={lang}
+          />
+
+          <div class="flex flex-wrap items-center justify-center gap-2.5">
+            {about.trajectory.chips.map((chip) => (
+              <Chip
+                size="sm"
+                variant="solid"
+                style="outlined"
+                color="wand-brown"
+              >
+                {chip}
+              </Chip>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Mi lado personal -->
+    <div class="space-y-6">
+      <div>
+        <Chip size="md" variant="solid" style="filled" color="wand-brown">
+          {about.personal.chip}
+        </Chip>
+      </div>
+
+      <p class="body-1 mb-3">
+        <RichText segments={about.personal.intro} />
+      </p>
+
+      <div class="grid items-center gap-8 lg:grid-cols-12">
+        <!-- Collage de 3 paneles inclinados -->
+        <div class="lg:col-span-6">
+          <div class="grid grid-cols-3 gap-0">
+            <div class="h-56 overflow-hidden clip-left rounded-tl-xl rounded-bl-xl rounded-tr-0 rounded-br-0 mx-[-5%] sm:mx-[-6%] lg:mx-[-5%] sm:h-64">
+              <img
+                src={argieKnitting.src}
+                alt={about.personalSlideAlts[0]}
+                class="h-full w-full object-cover cursor-pointer"
+                loading="lazy"
+                onclick="window.dispatchEvent(new CustomEvent('project-lightbox:open', { detail: { id: 'about-personal-gallery', index: 0 } }))"
+              />
+            </div>
+
+            <div class="h-56 overflow-hidden clip-center mx-[-5%] sm:mx-[-6%] lg:mx-[-5%] sm:h-64">
+              <img
+                src={argieActing.src}
+                alt={about.personalSlideAlts[1]}
+                class="h-full w-full object-cover cursor-pointer"
+                loading="lazy"
+                onclick="window.dispatchEvent(new CustomEvent('project-lightbox:open', { detail: { id: 'about-personal-gallery', index: 1 } }))"
+              />
+            </div>
+
+            <div class="h-56 overflow-hidden clip-right rounded-tr-xl rounded-br-xl rounded-tl-0 rounded-bl-0 mx-[-5%] sm:mx-[-6%] lg:mx-[-5%] sm:h-64">
+              <img
+                src={argieMeditating.src}
+                alt={about.personalSlideAlts[2]}
+                class="h-full w-full object-cover cursor-pointer"
+                loading="lazy"
+                onclick="window.dispatchEvent(new CustomEvent('project-lightbox:open', { detail: { id: 'about-personal-gallery', index: 2 } }))"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-3 lg:col-span-6">
+          <p class="body-1">
+            <RichText segments={about.personal.story} />
+          </p>
+
+          <p class="body-1">
+            <RichText
+              segments={about.personal.skills}
+              tone="text-wand-brown-600"
+            />
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Cierre + Banner CTA inferior -->
+    <div class="space-y-12 mt-8 mb-16 lg:mb-24">
+      <div class="max-w-xl mx-auto text-center body-main font-semibold text-easton-blue-700">
+        <p>{about.closing.goal}</p>
+      </div>
+
+      <div class="flex flex-col items-center justify-between gap-4 rounded-xl bg-mashle-red-500 px-3 md:px-6 py-4 text-chalk-paper sm:flex-row sm:items-center sm:justify-between">
+        <h5 class="text-chalk-paper text-center">
+          {about.closing.ctaTitle}
+        </h5>
+
+        <ActionButton href={contactHref} color="lunar-yellow" variant="filled">
+          {about.closing.ctaButton}
+        </ActionButton>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .clip-left {
+      clip-path: polygon(0 0, 100% 0%, 85% 100%, 0% 100%);
+    }
+    .clip-center {
+      clip-path: polygon(15% 0%, 100% 0%, 85% 100%, 0% 100%);
+    }
+    .clip-right {
+      clip-path: polygon(15% 0%, 100% 0%, 100% 100%, 0% 100%);
+    }
+  </style>
+</Layout>
