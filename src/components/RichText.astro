@@ -1,0 +1,20 @@
+---
+import type { RichText } from "../data/types";
+
+interface Props {
+  segments: RichText;
+  tone?: string;
+}
+
+const { segments, tone = "text-mashle-red-500" } = Astro.props;
+---
+
+{
+  segments.map((segment) =>
+    segment.strong ? (
+      <strong class:list={["font-semibold", tone]}>{segment.text}</strong>
+    ) : (
+      <span>{segment.text}</span>
+    ),
+  )
+}
