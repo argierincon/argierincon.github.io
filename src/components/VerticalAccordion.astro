@@ -1,6 +1,8 @@
 ---
 import ActionButton from "./ActionButton.astro";
 import Chip from "./Chip.astro";
+import { defaultLang, type Lang } from "../i18n/config";
+import { useTranslations } from "../i18n/utils";
 
 export interface AccordionHighlight {
   text: string;
@@ -33,9 +35,17 @@ interface Props {
   items: readonly AccordionItem[];
   defaultOpenIndex?: number;
   class?: string;
+  lang?: Lang;
 }
 
-const { items, defaultOpenIndex = 0, class: className = "" } = Astro.props;
+const {
+  items,
+  defaultOpenIndex = 0,
+  class: className = "",
+  lang = defaultLang,
+} = Astro.props;
+
+const t = useTranslations(lang);
 ---
 
 <div
@@ -143,7 +153,7 @@ const { items, defaultOpenIndex = 0, class: className = "" } = Astro.props;
                           color={isSecondary ? "easton-blue" : "mashle-red"}
                         >
                           {action.label}
-                          {action.label === "Ver en GitHub" && (
+                          {action.label.includes("GitHub") && (
                             <span
                               class="font-mono text-xs ml-2"
                               aria-hidden="true"
@@ -170,13 +180,13 @@ const { items, defaultOpenIndex = 0, class: className = "" } = Astro.props;
                       </div>
                       <div class="grid grid-cols-1 gap-2 md:grid-cols-3 xl:grid-cols-1 font-mono text-[10px] text-easton-blue-500">
                         <div class="rounded border border-wand-brown-300/40 bg-vellum-sheet p-2">
-                          FLUJO ACTIVO
+                          {t("projects.ui.flow")}
                         </div>
                         <div class="rounded border border-wand-brown-300/40 bg-vellum-sheet p-2">
-                          MÉTRICAS
+                          {t("projects.ui.metrics")}
                         </div>
                         <div class="rounded border border-wand-brown-300/40 bg-vellum-sheet p-2">
-                          ESTADO OK
+                          {t("projects.ui.status")}
                         </div>
                       </div>
                     </div>
