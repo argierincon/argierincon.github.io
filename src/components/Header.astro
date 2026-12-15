@@ -12,18 +12,31 @@ interface Props {
     | "lunar-yellow"
     | "wand-brown";
   id?: string;
+  lang?: Lang;
 }
 
-const { variant = "vellum-sheet", id = "mobile-nav" } = Astro.props;
+const {
+  variant = "vellum-sheet",
+  id = "mobile-nav",
+  lang = defaultLang,
+} = Astro.props;
 
+import { getRelativeLocaleUrl } from "astro:i18n";
 import avatar from "../assets/argie-mashle-avatar.avif";
+import LanguageSwitcher from "./LanguageSwitcher.astro";
+import { defaultLang, type Lang } from "../i18n/config";
+import { useTranslations } from "../i18n/utils";
+
+const t = useTranslations(lang);
+const homeHref = getRelativeLocaleUrl(lang, "/");
+const prefix = homeHref.replace(/\/$/, "");
 
 const navItems: readonly NavItem[] = [
-  { label: "SOBRE MÍ", href: "/#sobre-mi" },
-  { label: "EXPERIENCIA", href: "/#experiencias" },
-  { label: "TECNOLOGÍAS", href: "/#stack" },
-  { label: "PROYECTOS", href: "/#proyectos" },
-  { label: "FORMACIÓN", href: "/#formacion" },
+  { label: t("nav.about"), href: `${prefix}/#sobre-mi` },
+  { label: t("nav.experience"), href: `${prefix}/#experiencias` },
+  { label: t("nav.stack"), href: `${prefix}/#stack` },
+  { label: t("nav.projects"), href: `${prefix}/#proyectos` },
+  { label: t("nav.education"), href: `${prefix}/#formacion` },
 ];
 
 const variants = {
@@ -80,11 +93,11 @@ const v = variants[variant];
 <header data-header class={`top-0 z-40 border-b ${v.header}`}>
   <div class="container-sections flex h-20 items-center justify-between gap-4">
     <!-- Marca / Nombre -->
-    <a href="/" class="flex items-center gap-2">
+    <a href={homeHref} class="flex items-center gap-2">
       <div class="relative overflow-visible rounded-full after:pointer-events-none after:absolute after:-inset-1 after:rounded-full after:border after:border-wand-brown-500/70">
         <img
           src={avatar.src}
-          alt="Logo Argie Rincón"
+          alt={t("logo.alt")}
           class="h-8 w-8 rounded-full border border-wand-brown-500/60 object-cover sm:h-10 sm:w-10 [image-orientation:from-image]"
         />
       </div>
@@ -96,7 +109,7 @@ const v = variants[variant];
     </a>
 
     <!-- Navegación en escritorio -->
-    <nav aria-label="Navegación principal" class="hidden lg:block">
+    <nav aria-label={t("nav.aria.main")} class="hidden lg:block">
       <ul class="flex items-center gap-7">
         {navItems.map((item) => (
           <li>
@@ -112,12 +125,14 @@ const v = variants[variant];
     </nav>
 
     <!-- CTA + Botón hamburguesa en móvil -->
-    <div class="flex items-center gap-3">
+    <div class="flex items-center gap-10">
+      <LanguageSwitcher lang={lang} class="hidden lg:flex" />
+
       <a
-        href="/#contacto"
+        href={`${prefix}/#contacto`}
         class={`inline-flex items-center justify-center rounded-md px-5 py-2.5 font-sans text-sm font-semibold transition-transform duration-150 hover:-translate-y-0.5 active:translate-y-0 ${v.cta}`}
       >
-        Contáctame
+        {t("cta.contact")}
       </a>
 
       <button
@@ -125,7 +140,7 @@ const v = variants[variant];
         data-menu-toggle
         aria-expanded="false"
         aria-controls={id}
-        aria-label="Abrir menú de navegación"
+        aria-label={t("nav.toggle")}
         class={`inline-flex h-10 w-10 items-center justify-center rounded-md border lg:hidden ${v.toggle}`}
       >
         <svg
@@ -146,7 +161,7 @@ const v = variants[variant];
   <nav
     id={id}
     data-mobile-menu
-    aria-label="Navegación móvil"
+    aria-label={t("nav.aria.mobile")}
     class="pointer-events-none grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.25,0.8,0.25,1)] lg:hidden"
   >
     <div class={`min-h-0 overflow-hidden border-t ${v.mobileMenu}`}>
@@ -163,6 +178,10 @@ const v = variants[variant];
           </li>
         ))}
       </ul>
+
+      <div class="container-sections border-t border-wand-brown-300/40 py-3">
+        <LanguageSwitcher lang={lang} />
+      </div>
     </div>
   </nav>
 </header>

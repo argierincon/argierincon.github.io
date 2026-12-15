@@ -2,46 +2,62 @@
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import "../styles/global.css";
+import { defaultLang, languages, type Lang } from "../i18n/config";
+import { useTranslations } from "../i18n/utils";
 
 interface Props {
 	title?: string;
 	description?: string;
+	lang?: Lang;
 }
 
-const {
-	title,
-	description =
-		"Convierto ideas en productos digitales listos para producción, uniendo diseño funcional con desarrollo escalable en Java, Spring Boot, React y Vue.",
-} = Astro.props;
+const { title, description, lang = defaultLang } = Astro.props;
+const t = useTranslations(lang);
+const meta = languages[lang];
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const site = Astro.site ?? new URL("https://argierincon.github.io");
-const pageTitle = title
-	? `${title} | Argie Rincón`
-	: "Argie Rincón | Full Stack Java Developer";
+const pageTitle = title ? `${title} | Argie Rincón` : t("site.title");
+const pageDescription = description ?? t("meta.home.description");
 const canonicalUrl = new URL(Astro.url.pathname, site).href;
-const socialImageAlt =
-	"Avatar de Argie Rincón, Full Stack Java Developer, trabajando en su laptop";
+const socialImageAlt = t("social.imageAlt");
 const socialImageUrl = new URL(`${base}/og-image.jpg`, site).href;
+
+const cleanPath = Astro.url.pathname.replace(/^\/(en|pt)(?=\/|$)/, "") || "/";
+const pathForLang = (code: Lang) =>
+	code === defaultLang
+		? cleanPath
+		: `/${code}${cleanPath === "/" ? "/" : cleanPath}`;
+const alternates = (Object.keys(languages) as Lang[]).map((code) => ({
+	code: languages[code].hreflang,
+	href: new URL(pathForLang(code), site).href,
+}));
+const defaultAlternate = new URL(pathForLang(defaultLang), site).href;
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={meta.htmlLang} translate="no">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width" />
+		<meta name="google" content="notranslate" />
 		<link rel="icon" href={`${base}/favicon.ico`} />
 		<meta name="generator" content={Astro.generator} />
 		<title>{pageTitle}</title>
-		<meta name="description" content={description} />
+		<meta name="description" content={pageDescription} />
 		<meta name="theme-color" content="#C51E25" />
 		<link rel="canonical" href={canonicalUrl} />
 
+		{alternates.map((alternate) => (
+			<link rel="alternate" hreflang={alternate.code} href={alternate.href} />
+		))}
+		<link rel="alternate" hreflang="x-default" href={defaultAlternate} />
+
 		<meta property="og:type" content="website" />
 		<meta property="og:site_name" content="Argie Rincón" />
-		<meta property="og:locale" content="es_ES" />
+		<meta property="og:locale" content={meta.ogLocale} />
 		<meta property="og:title" content={pageTitle} />
-		<meta property="og:description" content={description} />
+		<meta property="og:description" content={pageDescription} />
 		<meta property="og:url" content={canonicalUrl} />
 		<meta property="og:image" content={socialImageUrl} />
 		<meta property="og:image:secure_url" content={socialImageUrl} />
@@ -52,13 +68,13 @@ const socialImageUrl = new URL(`${base}/og-image.jpg`, site).href;
 
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={pageTitle} />
-		<meta name="twitter:description" content={description} />
+		<meta name="twitter:description" content={pageDescription} />
 		<meta name="twitter:image" content={socialImageUrl} />
 		<meta name="twitter:image:alt" content={socialImageAlt} />
 	</head>
 	<body>
-		<Header variant="chalk-paper" />
+		<Header variant="chalk-paper" lang={lang} />
 		<slot />
-		<Footer />
+		<Footer lang={lang} />
 	</body>
 </html>
