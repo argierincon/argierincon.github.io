@@ -1,16 +1,21 @@
 ---
 import ActionButton from "../ActionButton.astro";
-import StatCard from "../StatCard.astro";
 import Chip from "../Chip.astro";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { defaultLang, type Lang } from "../../i18n/config";
+import { useTranslations } from "../../i18n/utils";
 
 import avatar from "../../assets/argie-mashle-avatar-working.avif";
 import avatar2 from "../../assets/argie-mashle-avatar-hobbies.avif";
 
 interface Props {
   showMoreButton?: boolean;
+  lang?: Lang;
 }
 
-const { showMoreButton = true } = Astro.props;
+const { showMoreButton = true, lang = defaultLang } = Astro.props;
+const t = useTranslations(lang);
+const prefix = getRelativeLocaleUrl(lang, "/").replace(/\/$/, "");
 ---
 
 <section
@@ -20,37 +25,25 @@ const { showMoreButton = true } = Astro.props;
   <!-- Columna izquierda -->
   <div class="px-6 sm:px-0 mx-auto lg:mx-0 space-y-6 lg:col-span-7">
     <!-- Encabezado -->
-    <h2 class="title-sections">Sobre mí</h2>
+    <h2 class="title-sections">{t("about.title")}</h2>
 
     <!-- Dos columnas de texto (24px entre columnas) -->
     <div class="grid gap-1.5 md:gap-6 sm:grid-cols-2">
       <p class="body-1">
-        Hola, soy Argie Rincón,{" "}
+        {t("about.p1.prefix")}{" "}
         <span class="font-semibold">
-          Full Stack Java Developer con 5 años de experiencia
+          {t("about.p1.highlight")}
         </span>
-        , dedicada a diseñar y desarrollar productos digitales, integrando
-        análisis de procesos y organización estratégica con tecnologías como
-        Java, Spring Boot, React y Vue, para construir soluciones que respondan
-        a necesidades reales.
+        {t("about.p1.suffix")}
         <br />
         <span class="block mt-1.5">
-          Mi trayectoria me ha formado como una profesional organizada y
-          estratégica. Me caracterizo por asumir roles de liderazgo donde
-          planifico flujos de trabajo, facilito la comunicación del equipo y
-          propongo mejoras continuas para optimizar cada entregable y elevar el
-          estándar del producto.
+          {t("about.p1.second")}
         </span>
       </p>
       <p class="body-1">
-        Amo crear cosas, así que más allá del código mis actividades favoritas
-        son tejer y hacer teatro. Para construir personajes nuevos, me inspiro
-        leyendo libros con historias envolventes. Cuando necesito desconectar,
-        la meditación y la atención plena son mi herramienta para bajar el ritmo
-        y seguir alimentando mi creatividad.
+        {t("about.p2.main")}
         <span class="block mt-1.5">
-          Explora lo que he construido y, si encaja con lo que buscas,
-          escríbeme.
+          {t("about.p2.second")}
         </span>
       </p>
     </div>
@@ -89,16 +82,16 @@ const { showMoreButton = true } = Astro.props;
     <!-- Chips de intereses (24px arriba desde los párrafos) -->
     <div class="max-w-lg flex flex-wrap items-center gap-3">
       <Chip color="lunar-yellow" variant="solid" style="filled" case="normal">
-        Análisis y orden
+        {t("about.chip.analysis")}
       </Chip>
       <Chip color="lunar-yellow" variant="solid" style="filled" case="normal">
-        Lectura y aprendizaje
+        {t("about.chip.reading")}
       </Chip>
       <Chip color="lunar-yellow" variant="solid" style="filled" case="normal">
-        Creación e inspiración
+        {t("about.chip.creation")}
       </Chip>
       <Chip color="lunar-yellow" variant="solid" style="filled" case="normal">
-        Enfoque y Mindfulness
+        {t("about.chip.mindfulness")}
       </Chip>
     </div>
 
@@ -106,10 +99,10 @@ const { showMoreButton = true } = Astro.props;
       <ActionButton
         variant="outlined"
         color="easton-blue"
-        href="/about-argie-rincon"
+        href={`${prefix}/about-argie-rincon`}
         class="mt-6 w-full sm:w-auto"
       >
-        Descubre más sobre mí aquí
+        {t("cta.discoverMore")}
       </ActionButton>
     )}
   </div>
@@ -125,7 +118,7 @@ const { showMoreButton = true } = Astro.props;
         <div class="h-64 sm:h-72 w-full overflow-hidden rounded-t-full">
           <img
             src={avatar.src}
-            alt="Cuaderno y notas de estudio sobre escritorio"
+            alt={t("about.img.notebook")}
             class="h-full w-full object-cover"
             loading="lazy"
           />
@@ -143,7 +136,7 @@ const { showMoreButton = true } = Astro.props;
         <div class="h-56 sm:h-64 w-full overflow-hidden rounded-lg border border-wand-brown-500/60">
           <img
             src={avatar2.src}
-            alt="Entorno de desarrollo con código en pantalla"
+            alt={t("about.img.devEnvironment")}
             class="h-full w-full object-cover"
             loading="lazy"
           />
