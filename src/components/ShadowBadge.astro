@@ -1,15 +1,24 @@
 ---
-interface Props {
-  color?: "mashle-red" | "easton-blue" | "wand-brown" | "lunar-yellow";
-  variant?: "soft" | "solid";
-  style?: "filled" | "outlined";
-  size?: "md" | "sm"; // md -> .mono-body-2 | sm -> .mono-caption
-  weight?: "regular" | "medium" | "bold"; // 400 -> font-normal | 500 -> font-medium | 700 -> font-bold
-  case?: "uppercase" | "lowercase" | "normal";
+type BadgeColor = "mashle-red" | "easton-blue" | "wand-brown" | "lunar-yellow";
+type BadgeSize = "md" | "sm";
+type BadgeWeight = "regular" | "medium" | "bold";
+type BadgeCase = "uppercase" | "lowercase" | "normal";
+
+interface BaseProps {
+  color?: BadgeColor;
+  size?: BadgeSize; // md -> .mono-body-2 | sm -> .mono-caption
+  weight?: BadgeWeight; // 400 -> font-normal | 500 -> font-medium | 700 -> font-bold
+  case?: BadgeCase;
   label?: string;
   stars?: boolean;
   class?: string;
 }
+
+type Props = BaseProps &
+  (
+    | { variant?: "soft"; style?: "filled" }
+    | { variant: "solid"; style?: "filled" | "outlined" }
+  );
 
 const {
   color = "mashle-red",
@@ -76,7 +85,9 @@ const caseClasses = {
 const baseClasses =
   "inline-flex items-center justify-center gap-2 rounded-lg border tracking-wider";
 
-const finalClass = `${baseClasses} ${weightClasses[weight]} ${caseClasses[textCase]} ${sizeClasses[size]} ${styles[variant][style][color]} ${className}`;
+const palette = variant === "soft" ? styles.soft.filled : styles.solid[style];
+
+const finalClass = `${baseClasses} ${weightClasses[weight]} ${caseClasses[textCase]} ${sizeClasses[size]} ${palette[color]} ${className}`;
 ---
 
 <span class={finalClass}>
