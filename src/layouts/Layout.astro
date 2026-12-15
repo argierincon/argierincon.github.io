@@ -4,16 +4,35 @@ import Header from "../components/Header.astro";
 import "../styles/global.css";
 import { defaultLang, languages, type Lang } from "../i18n/config";
 import { useTranslations } from "../i18n/utils";
+import { ui } from "../i18n/ui";
 
 interface Props {
 	title?: string;
 	description?: string;
 	lang?: Lang;
+	autoDetectLocale?: boolean;
 }
 
-const { title, description, lang = defaultLang } = Astro.props;
+const {
+	title,
+	description,
+	lang = defaultLang,
+	autoDetectLocale = false,
+} = Astro.props;
 const t = useTranslations(lang);
 const meta = languages[lang];
+
+const defaultAnchors = ui[defaultLang];
+const anchorMap: Record<string, Record<string, string>> = {};
+for (const code of Object.keys(languages) as Lang[]) {
+	if (code === defaultLang) continue;
+	const map: Record<string, string> = {};
+	for (const key of Object.keys(defaultAnchors) as (keyof typeof defaultAnchors)[]) {
+		if (!key.startsWith("anchor.")) continue;
+		map[defaultAnchors[key]] = ui[code][key];
+	}
+	anchorMap[code] = map;
+}
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const site = Astro.site ?? new URL("https://argierincon.github.io");
@@ -43,6 +62,66 @@ const defaultAlternate = new URL(pathForLang(defaultLang), site).href;
 		<meta name="google" content="notranslate" />
 		<link rel="icon" href={`${base}/favicon.ico`} />
 		<meta name="generator" content={Astro.generator} />
+		{autoDetectLocale && lang === defaultLang && (
+			<script
+				is:inline
+				define:vars={{
+					defaultLocale: defaultLang,
+					locales: Object.keys(languages),
+					anchors: anchorMap,
+				}}
+			>
+				(function () {
+					try {
+						var ua = navigator.userAgent || "";
+						if (navigator.webdriver) return;
+						if (/bot|crawler|spider|crawling|googlebot|bingbot|yandex|duckduckbot|baiduspider|facebookexternalhit|twitterbot|linkedinbot|slurp|semrush|ahrefs/i.test(ua)) return;
+
+						var path = location.pathname || "/";
+						for (var i = 0; i < locales.length; i++) {
+							var loc = locales[i];
+							if (
+								loc !== defaultLocale &&
+								(path === "/" + loc || path.indexOf("/" + loc + "/") === 0)
+							) {
+								return;
+							}
+						}
+
+						var saved = null;
+						try {
+							saved = localStorage.getItem("preferredLang");
+						} catch (e) {}
+						var target = null;
+						if (saved && locales.indexOf(saved) !== -1) {
+							target = saved;
+						} else {
+							var list =
+								navigator.languages && navigator.languages.length
+									? navigator.languages
+									: [navigator.language || ""];
+							for (var j = 0; j < list.length; j++) {
+								var base = String(list[j]).toLowerCase().split("-")[0];
+								if (locales.indexOf(base) !== -1) {
+									target = base;
+									break;
+								}
+							}
+						}
+						if (!target || target === defaultLocale) return;
+
+						var prefix = "/" + target;
+						var targetPath = path === "/" ? prefix + "/" : prefix + path;
+						var hash = location.hash || "";
+						if (hash && anchors[target]) {
+							var key = hash.charAt(0) === "#" ? hash.slice(1) : hash;
+							if (anchors[target][key]) hash = "#" + anchors[target][key];
+						}
+						location.replace(targetPath + (location.search || "") + hash);
+					} catch (e) {}
+				})();
+			</script>
+		)}
 		<title>{pageTitle}</title>
 		<meta name="description" content={pageDescription} />
 		<meta name="theme-color" content="#C51E25" />
