@@ -36,6 +36,7 @@ const items = codes.map((code) => ({
         href={item.href}
         hreflang={item.hreflang}
         title={item.name}
+        data-lang={item.code}
         aria-current={item.active ? "true" : undefined}
         class:list={[
           "font-mono text-xs font-semibold tracking-widest transition-colors",
@@ -49,3 +50,20 @@ const items = codes.map((code) => ({
     </>
   ))}
 </nav>
+
+<script>
+  if (!document.documentElement.dataset.langPrefBound) {
+    document.documentElement.dataset.langPrefBound = "true";
+    document.addEventListener("click", (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const link = target.closest<HTMLAnchorElement>("[data-lang]");
+      if (!link) return;
+      try {
+        localStorage.setItem("preferredLang", link.dataset.lang ?? "");
+      } catch {
+        // ignore storage failures (private mode, disabled storage)
+      }
+    });
+  }
+</script>
