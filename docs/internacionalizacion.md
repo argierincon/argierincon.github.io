@@ -18,9 +18,10 @@ GitHub Pages.
 - `Layout.astro` fija el idioma a nivel de documento (`<html lang="es">`,
   `og:locale = es_ES`).
 - No hay dependencias ni estructura de i18n instalada.
-- Las secciones usan **IDs en español** (`#sobre-mi`, `#experiencias`, `#stack`,
-  `#proyectos`, `#formacion`, `#contacto`) y la navegación enlaza con
-  `/#seccion`.
+- Las secciones usaban **IDs en español** (`#sobre-mi`, `#experiencias`,
+  `#stack`, `#proyectos`, `#formacion`, `#contacto`) y la navegación enlazaba
+  con `/#seccion`. La implementación los vuelve **dinámicos por idioma** usando
+  las claves `anchor.*` (ver §2 y Paso 7).
 
 Puntos con texto codificado que habrá que traducir:
 
@@ -66,9 +67,28 @@ importa reindexar.
 
 - **Se traduce:** todo el texto visible, `title`, `description`, `alt`,
   `aria-label` y los arrays de datos (experiencia, formación, proyectos).
-- **No se traduce:** nombres de tecnologías (`Java`, `React`…), nombres propios,
-  handles de redes y **los IDs de las secciones** (se mantienen estables para
-  que los anclajes funcionen igual en los 3 idiomas).
+- **No se traduce:** nombres de tecnologías (`Java`, `React`…), nombres propios
+  y handles de redes.
+- **Se localizan (no se dejan fijos):** los **IDs/anclajes de las secciones**.
+  Cada idioma define sus propios slugs en `anchor.*` dentro de `ui.ts`.
+
+### Anclajes por idioma
+
+Los IDs de sección se resuelven con las claves `anchor.*` de `ui.ts`, de modo
+que cada idioma conserva su propio hash y los enlaces internos siguen
+funcionando dentro de ese idioma:
+
+| Sección     | `es`          | `en`           | `pt`          |
+| ----------- | ------------- | -------------- | ------------- |
+| Sobre mí    | `sobre-mi`    | `about-me`     | `sobre-mim`   |
+| Experiencia | `experiencia` | `experience`   | `experiencia` |
+| Tecnologías | `tecnologias` | `technologies` | `tecnologias` |
+| Proyectos   | `proyectos`   | `projects`     | `projetos`    |
+| Formación   | `formacion`   | `education`    | `formacao`    |
+| Contacto    | `contacto`    | `contact`      | `contacto`    |
+
+Esto implica que un deep link es específico de cada idioma: `/#experiencia` no
+existe en `/en/`, donde el equivalente es `/en/#experience`.
 
 ---
 
@@ -78,14 +98,17 @@ importa reindexar.
 src/
   i18n/
     config.ts        # idiomas, idioma por defecto, locales SEO
-    ui.ts            # textos cortos: nav, botones, labels, aria
+    ui.ts            # textos cortos: nav, botones, labels, aria y anclajes
     utils.ts         # getLangFromUrl, useTranslations, rutas con locale
   data/
+    types.ts
     experience/{es,en,pt}.ts
     education/{es,en,pt}.ts
     projects/{es,en,pt}.ts
+    about/{es,en,pt}.ts
   components/
     LanguageSwitcher.astro
+    RichText.astro
     pages/
       HomePage.astro     # contenido real de la home (recibe `lang`)
       AboutPage.astro    # contenido real del about (recibe `lang`)
@@ -185,9 +208,14 @@ export const ui = {
     'nav.stack': 'TECNOLOGÍAS',
     'nav.projects': 'PROYECTOS',
     'nav.education': 'FORMACIÓN',
+    'anchor.about': 'sobre-mi',
+    'anchor.experience': 'experiencia',
+    'anchor.stack': 'tecnologias',
+    'anchor.projects': 'proyectos',
+    'anchor.education': 'formacion',
+    'anchor.contact': 'contacto',
     'cta.contact': 'Contáctame',
     'cta.viewProjects': 'Ver Proyectos',
-    'cta.downloadCv': 'Descargar CV',
     'footer.official': 'Oficial',
     'footer.top': 'Arriba',
     // ... resto de microcopys
@@ -195,12 +223,17 @@ export const ui = {
   en: {
     'nav.about': 'ABOUT ME',
     'nav.experience': 'EXPERIENCE',
-    'nav.stack': 'TECH STACK',
+    'nav.stack': 'TECHNOLOGIES',
     'nav.projects': 'PROJECTS',
     'nav.education': 'EDUCATION',
+    'anchor.about': 'about-me',
+    'anchor.experience': 'experience',
+    'anchor.stack': 'technologies',
+    'anchor.projects': 'projects',
+    'anchor.education': 'education',
+    'anchor.contact': 'contact',
     'cta.contact': 'Contact me',
     'cta.viewProjects': 'View Projects',
-    'cta.downloadCv': 'Download CV',
     'footer.official': 'Official',
     'footer.top': 'Back to top',
   },
@@ -210,14 +243,22 @@ export const ui = {
     'nav.stack': 'TECNOLOGIAS',
     'nav.projects': 'PROJETOS',
     'nav.education': 'FORMAÇÃO',
+    'anchor.about': 'sobre-mim',
+    'anchor.experience': 'experiencia',
+    'anchor.stack': 'tecnologias',
+    'anchor.projects': 'projetos',
+    'anchor.education': 'formacao',
+    'anchor.contact': 'contacto',
     'cta.contact': 'Contacte-me',
     'cta.viewProjects': 'Ver Projetos',
-    'cta.downloadCv': 'Descarregar CV',
     'footer.official': 'Oficial',
     'footer.top': 'Voltar ao topo',
   },
 } as const;
 ```
+
+Las claves `anchor.*` son los IDs de sección y deben coincidir exactamente con
+los `id` que renderizan las secciones (`id={t("anchor.<seccion>")}`).
 
 Para los bloques largos y estructurados (experiencia, formación, proyectos),
 mejor no meterlos en `ui.ts`. Extráelos a `src/data/*` con un archivo por idioma
@@ -338,7 +379,7 @@ const home = getRelativeLocaleUrl(lang, "/");
 ```
 
 > `getRelativeLocaleUrl` genera `/` para `es` y `/en/`, `/pt/` para el resto.
-> Para anclajes: `getRelativeLocaleUrl(lang, "/") + "#sobre-mi"`.
+> Para anclajes: `getRelativeLocaleUrl(lang, "/") + "#" + t("anchor.about")`.
 
 ### Paso 6 — Selector de idioma en el `Header`
 
@@ -363,13 +404,14 @@ pasar `lang` al `Header` y traducir también las etiquetas de navegación.
 
 Checklist por archivo (usa la tabla del punto 1). Recomendaciones:
 
-- Mantén **el mismo `id` de sección** en los tres idiomas.
+- Los **IDs de sección son dinámicos**: usa `id={t("anchor.<seccion>")}` en cada
+  sección y actualiza la navegación con el mismo helper. No dejes anclajes fijos
+  en español.
 - Traduce `alt` de imágenes y `aria-label` (accesibilidad y SEO).
 - En `About`, `alt` de los slides (`projectSlides`, `personalSlides`) viven en
   la página: muévelos a `AboutPage` y usa el idioma.
 - Nombres de tecnologías y redes: sin cambios.
-- Portugués: revisa pt-PT (p. ej. "Contacte-me", "Descarregar CV",
-  "experiência", "formação").
+- Portugués: revisa pt-PT (p. ej. "Contacte-me", "experiência", "formação").
 
 ### Paso 8 — SEO: canonical, hreflang y sitemap
 
@@ -421,8 +463,6 @@ integrations: [
 - **Imagen OG por idioma**: ajusta `scripts/generate-og-image.mjs` para generar
   `og-image-es.jpg`, `og-image-en.jpg`, `og-image-pt.jpg` y referencia la que
   corresponda en `Layout`.
-- **CV**: el botón "Descargar CV" (`ActionButton`) aún no tiene `href`; añade un
-  PDF por idioma (`/cv-es.pdf`, `/cv-en.pdf`, `/cv-pt.pdf`).
 - **`design-system.astro`**: es una página interna; déjala solo en español y
   márcala con `noindex` para no ensuciar el SEO.
 - **Detección automática**: no se recomienda redirigir por `Accept-Language` en
@@ -464,8 +504,9 @@ textos largos; conviene un traductor nativo o revisión para pt-PT.
 
 - **Cambiar el prefijo del idioma por defecto rompe URLs**: por eso se
   recomienda `prefixDefaultLocale: false`.
-- **Anclajes**: mantén los IDs estables o los enlaces `#seccion` se romperán al
-  cambiar de idioma.
+- **Anclajes**: los IDs ahora se traducen por idioma, así que cada deep link es
+  específico del locale. Enlaza siempre con `t("anchor.*")`; un `#experiencia`
+  fijo fallará en `/en/`.
 - **`All`-in-`[lang]`**: recuerda filtrar `es` en `getStaticPaths` para no
   duplicar la home por defecto.
 - **pt-PT vs pt-BR**: valida ortografía y vocabulario de Portugal.
