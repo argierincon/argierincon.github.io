@@ -1,5 +1,16 @@
 ---
 import ActionButton from "../ActionButton.astro";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { defaultLang, type Lang } from "../../i18n/config";
+import { useTranslations } from "../../i18n/utils";
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = defaultLang } = Astro.props;
+const t = useTranslations(lang);
+const prefix = getRelativeLocaleUrl(lang, "/").replace(/\/$/, "");
 ---
 
 <!-- w-full max-w-6xl md:px-8 xl:p-0 -->
@@ -31,20 +42,13 @@ import ActionButton from "../ActionButton.astro";
         </svg>
       </div>
 
-      <h1 class="uppercase text-easton-blue-500">Full Stack Java Developer</h1>
+      <h1 class="uppercase text-easton-blue-500">{t("hero.title")}</h1>
     </div>
 
     <!-- Párrafos -->
     <div class="max-w-xl grid gap-1.5">
-      <p class="body-1">
-        Convierto ideas en productos digitales listos para producción, uniendo
-        diseño funcional con desarrollo escalable en Java, Spring Boot, React y
-        Vue.
-      </p>
-      <p class="body-1">
-        Trabajo con buenas prácticas y foco en el usuario para que tu software
-        resuelva problemas reales y destaque en el mercado.
-      </p>
+      <p class="body-1">{t("hero.lead1")}</p>
+      <p class="body-1">{t("hero.lead2")}</p>
     </div>
 
     <!-- Botones -->
@@ -52,19 +56,19 @@ import ActionButton from "../ActionButton.astro";
       <ActionButton
         variant="filled"
         color="mashle-red"
-        href="#proyectos"
+        href={`${prefix}/#${t("anchor.projects")}`}
         class="w-full sm:w-auto"
       >
-        Ver Proyectos
+        {t("cta.viewProjects")}
       </ActionButton>
 
       <ActionButton
         variant="outlined"
         color="wand-brown"
-        href="#contacto"
+        href={`${prefix}/#${t("anchor.contact")}`}
         class="w-full sm:w-auto"
       >
-        Contáctame
+        {t("cta.contact")}
       </ActionButton>
     </div>
   </div>
@@ -129,8 +133,7 @@ import ActionButton from "../ActionButton.astro";
               &gt;
             </span>
             <p class="mono-body-1 text-vellum-sheet">
-              Escalar el backend de mi tienda y estructurar una API segura y
-              mantenible
+              {t("hero.console.request")}
             </p>
           </div>
 
@@ -142,7 +145,7 @@ import ActionButton from "../ActionButton.astro";
                 aria-hidden="true"
               />
               <span>
-                Diseñar dominio y arquitectura limpia (Java 25 + Spring Boot)
+                {t("hero.console.plan1")}
               </span>
             </li>
             <li class="flex items-start gap-2.5">
@@ -151,7 +154,7 @@ import ActionButton from "../ActionButton.astro";
                 aria-hidden="true"
               />
               <span>
-                Modelar datos, migraciones y caché (PostgreSQL / MySQL + Redis)
+                {t("hero.console.plan2")}
               </span>
             </li>
             <li class="flex items-start gap-2.5">
@@ -160,8 +163,7 @@ import ActionButton from "../ActionButton.astro";
                 aria-hidden="true"
               />
               <span class="font-medium text-[#82aaff]">
-                Desplegar en contenedores listos para producción (Docker /
-                Podman)
+                {t("hero.console.plan3")}
               </span>
             </li>
           </ul>

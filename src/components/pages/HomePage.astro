@@ -1,0 +1,31 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import HeroBanner from "../sections/HeroBanner.astro";
+import About from "../sections/About.astro";
+import Experience from "../sections/Experience.astro";
+import Stack from "../sections/Stack.astro";
+import Projects from "../sections/Projects.astro";
+import Education from "../sections/Education.astro";
+import Contact from "../sections/Contact.astro";
+import { useTranslations } from "../../i18n/utils";
+import type { Lang } from "../../i18n/config";
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<Layout lang={lang} description={t("meta.home.description")}>
+	<div class="space-y-20 md:space-y-24 lg:space-y-[10rem]">
+		<HeroBanner lang={lang} />
+		<About lang={lang} />
+		<Experience lang={lang} />
+		<Stack lang={lang} />
+		<Projects lang={lang} />
+		<Education lang={lang} />
+		<Contact lang={lang} />
+	</div>
+</Layout>

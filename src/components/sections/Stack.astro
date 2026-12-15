@@ -1,5 +1,14 @@
 ---
 import Chip from "../Chip.astro";
+import { defaultLang, type Lang } from "../../i18n/config";
+import { useTranslations } from "../../i18n/utils";
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = defaultLang } = Astro.props;
+const t = useTranslations(lang);
 
 type ChipColor = "mashle-red" | "easton-blue" | "wand-brown" | "lunar-yellow";
 
@@ -15,7 +24,7 @@ interface CategoryGroup {
 
 const leftColumnGroups: readonly CategoryGroup[] = [
   {
-    labels: ["Backend & Arquitectura"],
+    labels: [t("stack.group.backend")],
     tools: [
       { name: "Java", color: "mashle-red" },
       { name: "Spring Boot", color: "easton-blue" },
@@ -29,7 +38,7 @@ const leftColumnGroups: readonly CategoryGroup[] = [
 ];
 
 const frontendGroup: CategoryGroup = {
-  labels: ["Frontend"],
+  labels: [t("stack.group.frontend")],
   tools: [
     { name: "JavaScript", color: "lunar-yellow" },
     { name: "TypeScript", color: "easton-blue" },
@@ -49,7 +58,7 @@ const frontendGroup: CategoryGroup = {
 
 const rightColumnGroups: readonly CategoryGroup[] = [
   {
-    labels: ["Bases de Datos"],
+    labels: [t("stack.group.databases")],
     tools: [
       { name: "MySQL", color: "wand-brown" },
       { name: "SQL Server", color: "easton-blue" },
@@ -58,7 +67,7 @@ const rightColumnGroups: readonly CategoryGroup[] = [
     ],
   },
   {
-    labels: ["DevOps & Diseño"],
+    labels: [t("stack.group.devops")],
     tools: [
       { name: "Docker", color: "lunar-yellow" },
       { name: "Git", color: "mashle-red" },
@@ -72,14 +81,12 @@ const rightColumnGroups: readonly CategoryGroup[] = [
 ];
 ---
 
-<section id="stack" class="container-sections space-y-12">
+<section id={t("anchor.stack")} class="container-sections space-y-12">
   <!-- Encabezado de sección -->
   <div class="max-w-xl space-y-6">
-    <h2 class="title-sections">Tecnologías con las que trabajo</h2>
+    <h2 class="title-sections">{t("stack.title")}</h2>
     <p class="body-1">
-      Herramientas y frameworks que utilizo en el día a día para para llevar
-      productos desde la idea y la interfaz hasta su implementación y base de
-      datos.
+      {t("stack.intro")}
     </p>
   </div>
 

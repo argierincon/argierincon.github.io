@@ -1,5 +1,7 @@
 ---
 import Chip from "./Chip.astro";
+import { defaultLang, type Lang } from "../i18n/config";
+import { useTranslations } from "../i18n/utils";
 
 interface Props {
   period: string;
@@ -10,6 +12,7 @@ interface Props {
   tags: readonly string[];
   accentColor?: "lunar-yellow" | "mashle-red" | "easton-blue" | "wand-brown";
   class?: string;
+  lang?: Lang;
 }
 
 const {
@@ -21,7 +24,10 @@ const {
   tags,
   accentColor = "lunar-yellow",
   class: className = "",
+  lang = defaultLang,
 } = Astro.props;
+
+const t = useTranslations(lang);
 ---
 
 <article
@@ -57,7 +63,7 @@ const {
     {tags.length > 0 && (
       <ul
         class="flex flex-wrap items-center gap-2 pt-2"
-        aria-label="Tecnologías utilizadas"
+        aria-label={t("experience.tagsAria")}
       >
         {tags.map((tag) => (
           <li>

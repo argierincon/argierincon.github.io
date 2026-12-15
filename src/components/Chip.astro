@@ -1,13 +1,22 @@
 ---
-interface Props {
-  color?: "mashle-red" | "easton-blue" | "wand-brown" | "lunar-yellow";
-  variant?: "soft" | "solid";
-  style?: "filled" | "outlined";
-  size?: "md" | "sm"; // md -> .mono-body-2 | sm -> .mono-caption
-  weight?: "regular" | "medium"; // 400 -> font-normal | 500 -> font-medium
-  case?: "uppercase" | "lowercase" | "normal";
+type ChipColor = "mashle-red" | "easton-blue" | "wand-brown" | "lunar-yellow";
+type ChipSize = "md" | "sm";
+type ChipWeight = "regular" | "medium";
+type ChipCase = "uppercase" | "lowercase" | "normal";
+
+interface BaseProps {
+  color?: ChipColor;
+  size?: ChipSize; // md -> .mono-body-2 | sm -> .mono-caption
+  weight?: ChipWeight; // 400 -> font-normal | 500 -> font-medium
+  case?: ChipCase;
   class?: string;
 }
+
+type Props = BaseProps &
+  (
+    | { variant?: "soft"; style?: "filled" }
+    | { variant: "solid"; style?: "filled" | "outlined" }
+  );
 
 const {
   color = "mashle-red",
@@ -71,7 +80,9 @@ const caseClasses = {
 const baseClasses =
   "inline-flex items-center justify-center rounded-full border tracking-wider";
 
-const finalClass = `${baseClasses} ${weightClasses[weight]} ${caseClasses[textCase]} ${sizeClasses[size]} ${styles[variant][style][color]} ${className}`;
+const palette = variant === "soft" ? styles.soft.filled : styles.solid[style];
+
+const finalClass = `${baseClasses} ${weightClasses[weight]} ${caseClasses[textCase]} ${sizeClasses[size]} ${palette[color]} ${className}`;
 ---
 
 <span class={finalClass}>

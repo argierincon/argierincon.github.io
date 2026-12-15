@@ -1,50 +1,26 @@
 ---
 import Chip from "../Chip.astro";
+import { defaultLang, type Lang } from "../../i18n/config";
+import { useTranslations } from "../../i18n/utils";
 
-interface SocialLink {
-  name: string;
-  handleText: string;
-  href: string;
-  variant: "dark" | "sheet" | "yellow";
-  network: "linkedin" | "github" | "instagram";
+interface Props {
+  lang?: Lang;
 }
 
-const socials: readonly SocialLink[] = [
-  {
-    name: "LinkedIn",
-    handleText: "linkedin.com/in/argierincon",
-    href: "https://www.linkedin.com/in/argierincon",
-    variant: "dark",
-    network: "linkedin",
-  },
-  {
-    name: "GitHub",
-    handleText: "github.com/argierincon",
-    href: "https://github.com/argierincon",
-    variant: "sheet",
-    network: "github",
-  },
-  {
-    name: "argie.rincon",
-    handleText: "argie.rincon en Instagram",
-    href: "https://www.instagram.com/argie.rincon",
-    variant: "yellow",
-    network: "instagram",
-  },
-];
+const { lang = defaultLang } = Astro.props;
+const t = useTranslations(lang);
 ---
 
 <section
-  id="contacto"
+  id={t("anchor.contact")}
   class="container-sections space-y-6 pb-24 lg:pb-36 xl:pb-44"
 >
   <!-- Encabezado superior -->
 
   <div class="max-w-xl space-y-6">
-    <h2 class="title-sections">Contacto</h2>
+    <h2 class="title-sections">{t("contact.title")}</h2>
     <p class="body-1">
-      Conversaciones directas sobre desarrollo, arquitectura o nuevas
-      oportunidades.
+      {t("contact.intro")}
     </p>
   </div>
 
@@ -54,18 +30,15 @@ const socials: readonly SocialLink[] = [
       <!-- Columna izquierda: texto y botones -->
       <div class="relative z-10 space-y-6">
         <h3 class="font-display text-2xl font-bold text-easton-blue-500 sm:text-3xl">
-          ¡Hablemos!
+          {t("contact.heading")}
         </h3>
 
         <div class="max-w-xl space-y-6">
           <p class="subtitle-main leading-snug text-easton-blue-500">
-            ¿Tienes una vacante, un proyecto o una idea que construir?
+            {t("contact.question")}
           </p>
           <p class="body-1 font-sans leading-relaxed text-easton-blue-500">
-            Trabajo en desarrollo Full Stack con Java y Spring Boot, respaldado
-            por una base sólida en JavaScript y frontend. Si tienes un proyecto
-            interesante o una vacante que encaje con mi perfil, escríbeme por
-            LinkedIn o Instagram.
+            {t("contact.body")}
           </p>
         </div>
 
@@ -174,7 +147,7 @@ const socials: readonly SocialLink[] = [
         <div class="relative z-10 sm:-ml-8 w-fit max-w-sm">
           <!-- Burbuja "¡Hola!" -->
           <div class="absolute -left-2 top-3 z-20 -rotate-6 rounded-md border border-easton-blue-500 bg-easton-blue-100 px-3 py-1 font-sans text-xs font-bold text-easton-blue-500 shadow-[2px_2px_0_0_var(--color-easton-blue-500)]">
-            ¡Hola! 👋
+            {t("contact.greeting")}
           </div>
 
           <!-- Circulo amarillo -->
@@ -184,7 +157,7 @@ const socials: readonly SocialLink[] = [
               viewBox="0 0 320 260"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
-              aria-label="Ilustración de estación de trabajo con código"
+              aria-label={t("contact.illustrationAlt")}
             >
               <!-- Pizarra de figuras detrás -->
               <rect
