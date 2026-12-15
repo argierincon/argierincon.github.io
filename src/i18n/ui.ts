@@ -22,6 +22,13 @@ export const ui = {
     "nav.aria.language": "Cambiar idioma",
     "logo.alt": "Logo Argie Rincón",
 
+    "anchor.about": "sobre-mi",
+    "anchor.experience": "experiencia",
+    "anchor.stack": "tecnologias",
+    "anchor.projects": "proyectos",
+    "anchor.education": "formacion",
+    "anchor.contact": "contacto",
+
     "cta.contact": "Contáctame",
     "cta.viewProjects": "Ver Proyectos",
     "cta.discoverMore": "Descubre más sobre mí aquí",
@@ -127,7 +134,7 @@ export const ui = {
     "nav.home": "Home",
     "nav.about": "ABOUT ME",
     "nav.experience": "EXPERIENCE",
-    "nav.stack": "TECH STACK",
+    "nav.stack": "TECHNOLOGIES",
     "nav.projects": "PROJECTS",
     "nav.education": "EDUCATION",
     "nav.aria.main": "Main navigation",
@@ -135,6 +142,13 @@ export const ui = {
     "nav.toggle": "Open navigation menu",
     "nav.aria.language": "Change language",
     "logo.alt": "Argie Rincón logo",
+
+    "anchor.about": "about-me",
+    "anchor.experience": "experience",
+    "anchor.stack": "technologies",
+    "anchor.projects": "projects",
+    "anchor.education": "education",
+    "anchor.contact": "contact",
 
     "cta.contact": "Contact me",
     "cta.viewProjects": "View Projects",
@@ -248,6 +262,13 @@ export const ui = {
     "nav.toggle": "Abrir menu de navegação",
     "nav.aria.language": "Mudar idioma",
     "logo.alt": "Logótipo de Argie Rincón",
+
+    "anchor.about": "sobre-mim",
+    "anchor.experience": "experiencia",
+    "anchor.stack": "tecnologias",
+    "anchor.projects": "projetos",
+    "anchor.education": "formacao",
+    "anchor.contact": "contacto",
 
     "cta.contact": "Contacte-me",
     "cta.viewProjects": "Ver Projetos",

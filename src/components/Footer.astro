@@ -26,17 +26,17 @@ interface FooterLink {
 
 const leftLinks: readonly FooterLink[] = [
   { label: t("nav.home"), href: homeHref },
-  { label: t("nav.about"), href: `${prefix}/#sobre-mi` },
+  { label: t("nav.about"), href: `${prefix}/#${t("anchor.about")}` },
 ];
 
 const middleLinks: readonly FooterLink[] = [
-  { label: t("nav.experience"), href: `${prefix}/#experiencias` },
-  { label: t("nav.stack"), href: `${prefix}/#stack` },
+  { label: t("nav.experience"), href: `${prefix}/#${t("anchor.experience")}` },
+  { label: t("nav.stack"), href: `${prefix}/#${t("anchor.stack")}` },
 ];
 
 const rightLinks: readonly FooterLink[] = [
-  { label: t("nav.projects"), href: `${prefix}/#proyectos` },
-  { label: t("nav.education"), href: `${prefix}/#formacion` },
+  { label: t("nav.projects"), href: `${prefix}/#${t("anchor.projects")}` },
+  { label: t("nav.education"), href: `${prefix}/#${t("anchor.education")}` },
 ];
 
 const socials: readonly FooterLink[] = [

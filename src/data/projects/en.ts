@@ -24,8 +24,8 @@ export const projects: readonly ProjectItem[] = [
       "Hibernate",
     ],
     actions: [
-      { label: "View on GitHub", href: "#contacto", variant: "primary" },
-      { label: "Live demo", href: "#contacto", variant: "secondary" },
+      { label: "View on GitHub", href: "#contact", variant: "primary" },
+      { label: "Live demo", href: "#contact", variant: "secondary" },
     ],
     illustrationLabel: "ILLUSTRATIVE UI",
     collapsedTone: "sheet",
@@ -46,7 +46,7 @@ export const projects: readonly ProjectItem[] = [
     ],
     tags: ["Java", "Spring Boot", "Spring Security", "PostgreSQL", "Docker"],
     actions: [
-      { label: "View on GitHub", href: "#contacto", variant: "primary" },
+      { label: "View on GitHub", href: "#contact", variant: "primary" },
     ],
     illustrationLabel: "ILLUSTRATIVE UI",
     collapsedTone: "sheet",
@@ -67,8 +67,8 @@ export const projects: readonly ProjectItem[] = [
     ],
     tags: ["TypeScript", "React", "Tailwind CSS", "Spring Boot", "MySQL"],
     actions: [
-      { label: "View on GitHub", href: "#contacto", variant: "primary" },
-      { label: "Live demo", href: "#contacto", variant: "secondary" },
+      { label: "View on GitHub", href: "#contact", variant: "primary" },
+      { label: "Live demo", href: "#contact", variant: "secondary" },
     ],
     illustrationLabel: "ILLUSTRATIVE UI",
     collapsedTone: "yellow",
@@ -89,8 +89,8 @@ export const projects: readonly ProjectItem[] = [
     ],
     tags: ["TypeScript", "React", "Tailwind CSS", "Spring Boot", "MySQL"],
     actions: [
-      { label: "View on GitHub", href: "#contacto", variant: "primary" },
-      { label: "Live demo", href: "#contacto", variant: "secondary" },
+      { label: "View on GitHub", href: "#contact", variant: "primary" },
+      { label: "Live demo", href: "#contact", variant: "secondary" },
     ],
     illustrationLabel: "ILLUSTRATIVE UI",
     collapsedTone: "yellow",

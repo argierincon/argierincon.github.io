@@ -14,7 +14,7 @@ const items = getEducation(lang);
 const [growthFirst, ...growthRest] = t("education.growthTitle").split(" ");
 ---
 
-<section id="formacion" class="container-sections space-y-12">
+<section id={t("anchor.education")} class="container-sections space-y-12">
   <!-- Encabezado de sección -->
   <div class="max-w-2xl space-y-6">
     <h2 class="title-sections">{t("education.title")}</h2>

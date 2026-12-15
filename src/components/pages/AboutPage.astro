@@ -34,7 +34,7 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const about = getAbout(lang);
-const contactHref = `${getRelativeLocaleUrl(lang, "/").replace(/\/$/, "")}/#contacto`;
+const contactHref = `${getRelativeLocaleUrl(lang, "/").replace(/\/$/, "")}/#${t("anchor.contact")}`;
 
 const projectSlides = [
   coderplace,

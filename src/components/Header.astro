@@ -32,11 +32,14 @@ const homeHref = getRelativeLocaleUrl(lang, "/");
 const prefix = homeHref.replace(/\/$/, "");
 
 const navItems: readonly NavItem[] = [
-  { label: t("nav.about"), href: `${prefix}/#sobre-mi` },
-  { label: t("nav.experience"), href: `${prefix}/#experiencias` },
-  { label: t("nav.stack"), href: `${prefix}/#stack` },
-  { label: t("nav.projects"), href: `${prefix}/#proyectos` },
-  { label: t("nav.education"), href: `${prefix}/#formacion` },
+  { label: t("nav.about"), href: `${prefix}/#${t("anchor.about")}` },
+  {
+    label: t("nav.experience"),
+    href: `${prefix}/#${t("anchor.experience")}`,
+  },
+  { label: t("nav.stack"), href: `${prefix}/#${t("anchor.stack")}` },
+  { label: t("nav.projects"), href: `${prefix}/#${t("anchor.projects")}` },
+  { label: t("nav.education"), href: `${prefix}/#${t("anchor.education")}` },
 ];
 
 const variants = {
@@ -104,7 +107,7 @@ const v = variants[variant];
       <span
         class={`font-display ml-1 .5text-lg font-bold tracking-wider transition-colors sm:text-xl ${v.brand}`}
       >
-        AR
+        Argie R
       </span>
     </a>
 
@@ -129,7 +132,7 @@ const v = variants[variant];
       <LanguageSwitcher lang={lang} class="hidden lg:flex" />
 
       <a
-        href={`${prefix}/#contacto`}
+        href={`${prefix}/#${t("anchor.contact")}`}
         class={`inline-flex items-center justify-center rounded-md px-5 py-2.5 font-sans text-sm font-semibold transition-transform duration-150 hover:-translate-y-0.5 active:translate-y-0 ${v.cta}`}
       >
         {t("cta.contact")}

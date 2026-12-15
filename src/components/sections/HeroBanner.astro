@@ -56,7 +56,7 @@ const prefix = getRelativeLocaleUrl(lang, "/").replace(/\/$/, "");
       <ActionButton
         variant="filled"
         color="mashle-red"
-        href={`${prefix}/#proyectos`}
+        href={`${prefix}/#${t("anchor.projects")}`}
         class="w-full sm:w-auto"
       >
         {t("cta.viewProjects")}
@@ -65,7 +65,7 @@ const prefix = getRelativeLocaleUrl(lang, "/").replace(/\/$/, "");
       <ActionButton
         variant="outlined"
         color="wand-brown"
-        href={`${prefix}/#contacto`}
+        href={`${prefix}/#${t("anchor.contact")}`}
         class="w-full sm:w-auto"
       >
         {t("cta.contact")}

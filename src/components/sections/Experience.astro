@@ -18,7 +18,7 @@ const timeline = getTimeline(lang);
 ---
 
 <section
-  id="experiencias"
+  id={t("anchor.experience")}
   class="container-sections space-y-12 lg:pt-[4.375rem]"
 >
   <div class="max-w-xl space-y-6">
@@ -221,7 +221,7 @@ const timeline = getTimeline(lang);
 
     <div class="flex flex-wrap items-center gap-6">
       <ActionButton
-        href={`${prefix}/#contacto`}
+        href={`${prefix}/#${t("anchor.contact")}`}
         variant="filled"
         color="mashle-red"
         class="w-full sm:w-auto"
