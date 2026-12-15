@@ -458,18 +458,60 @@ integrations: [
 ],
 ```
 
-### Paso 9 — Opcionales
+### Paso 9 — Detección automática de idioma (opcional)
+
+En un sitio estático en GitHub Pages no hay redirección por servidor; la
+detección se hace en cliente con un script inline en `<head>` que se ejecuta
+antes de pintar el body. Solo se activa en las páginas del idioma por defecto y
+marcadas con `autoDetectLocale` (home y about en español); nunca en `/en/`,
+`/pt/` ni `/design-system/`.
+
+Comportamiento:
+
+1. Si `localStorage` tiene `preferredLang` válido (`es`, `en` o `pt`), se
+   respeta esa elección manual.
+2. Si no hay preferencia, recorre `navigator.languages` y mapea `pt*` → `pt`,
+   `en*` → `en`, `es*` → `es`; el primero soportado gana.
+3. Idiomas no soportados o destino `es`: no redirige.
+4. Si redirige, usa `location.replace()` (sin entrada en el historial), conserva
+   `location.search` y mapea el hash con la tabla `anchor.*`
+   (`/#experiencia` → `/en/#experience`).
+5. No se ejecuta para bots/crawlers ni con `navigator.webdriver`, para no
+   alterar el `x-default` ni el SEO.
+
+Detalles de implementación:
+
+- `Layout.astro` recibe `autoDetectLocale?: boolean` y serializa con
+  `define:vars` el idioma por defecto, los locales y el mapa de anclas.
+- `HomePage.astro` y `AboutPage.astro` pasan `autoDetectLocale={true}`.
+- `LanguageSwitcher.astro` añade `data-lang` a cada enlace y guarda la elección
+  manual en `localStorage` (`preferredLang`) al hacer clic.
+- La preferencia autodetectada **no** se guarda, para reevaluar el navegador si
+  la persona cambia de idioma; solo se recuerda la elección manual.
+
+Matriz de prueba (con `navigator.languages` simulado):
+
+| `navigator.languages` | En `/`       | En `/about-argie-rincon`       |
+| --------------------- | ------------ | ------------------------------ |
+| `pt-PT`               | `/pt/`       | `/pt/about-argie-rincon`       |
+| `en-US`               | `/en/`       | `/en/about-argie-rincon`       |
+| `pt-BR`               | `/pt/`       | `/pt/about-argie-rincon`       |
+| `es-ES`               | se queda     | se queda                       |
+| `fr-FR`               | se queda     | se queda                       |
+
+> Alternativa sin JS y sin parpadeo: poner un Worker/edge (Cloudflare, Netlify,
+> Vercel) delante de GitHub Pages que lea `Accept-Language` y devuelva un 302
+> solo en `/`. Requiere dominio propio/proxy o cambiar de hosting.
+
+### Paso 10 — Opcionales
 
 - **Imagen OG por idioma**: ajusta `scripts/generate-og-image.mjs` para generar
   `og-image-es.jpg`, `og-image-en.jpg`, `og-image-pt.jpg` y referencia la que
   corresponda en `Layout`.
 - **`design-system.astro`**: es una página interna; déjala solo en español y
   márcala con `noindex` para no ensuciar el SEO.
-- **Detección automática**: no se recomienda redirigir por `Accept-Language` en
-  un sitio estático en GitHub Pages (genera saltos y rompe SEO). Mejor selector
-  manual.
 
-### Paso 10 — Verificar y desplegar
+### Paso 11 — Verificar y desplegar
 
 ```bash
 npm run astro check     # tipos
@@ -504,6 +546,9 @@ textos largos; conviene un traductor nativo o revisión para pt-PT.
 
 - **Cambiar el prefijo del idioma por defecto rompe URLs**: por eso se
   recomienda `prefixDefaultLocale: false`.
+- **Detección automática (cliente)**: una redirección por JS puede afectar al
+  `x-default` si un crawler la ejecuta; por eso se omiten bots y la home sigue
+  sirviendo español. Si el SEO es crítico, valora un 302 en el edge.
 - **Anclajes**: los IDs ahora se traducen por idioma, así que cada deep link es
   específico del locale. Enlaza siempre con `t("anchor.*")`; un `#experiencia`
   fijo fallará en `/en/`.
